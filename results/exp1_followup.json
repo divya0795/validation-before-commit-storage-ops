@@ -1,0 +1,116 @@
+{
+ "alerts_2025": 8607,
+ "data_end": "2026-09-30",
+ "mean_fleet": 316609.73076923075,
+ "weeks": 52,
+ "fixed_follow_up": {
+  "90": {
+   "alerts": {
+    "n": 8607,
+    "failed_within_30_days": 1552,
+    "failed_31_to_F_days": 1424,
+    "still_reporting_after_F_days": 5532,
+    "left_the_data_before_F_days_without_failure_record": 99,
+    "share_failed_within_30_days": 0.18031834553270593,
+    "share_failed_within_F_days": 0.34576507493900316,
+    "share_still_reporting_after_F_days": 0.6427326594632276,
+    "share_left_without_failure_record": 0.011502265597769257,
+    "no_failure_within_F_days_per_year_10k_fleet": 177.85303017437263,
+    "still_reporting_after_F_days_per_year_10k_fleet": 174.7261521798312
+   },
+   "drives_at_first_alert": {
+    "n": 3938,
+    "failed_within_30_days": 839,
+    "failed_31_to_F_days": 615,
+    "still_reporting_after_F_days": 2454,
+    "left_the_data_before_F_days_without_failure_record": 30,
+    "share_failed_within_30_days": 0.21305231081767395,
+    "share_failed_within_F_days": 0.3692229558151346,
+    "share_still_reporting_after_F_days": 0.6231589639410868,
+    "share_left_without_failure_record": 0.007618080243778568,
+    "no_failure_within_F_days_per_year_10k_fleet": 78.4562114994036,
+    "still_reporting_after_F_days_per_year_10k_fleet": 77.50867271317891
+   }
+  },
+  "180": {
+   "alerts": {
+    "n": 8607,
+    "failed_within_30_days": 1552,
+    "failed_31_to_F_days": 2575,
+    "still_reporting_after_F_days": 4307,
+    "left_the_data_before_F_days_without_failure_record": 173,
+    "share_failed_within_30_days": 0.18031834553270593,
+    "share_failed_within_F_days": 0.4794934355756942,
+    "share_still_reporting_after_F_days": 0.5004066457534565,
+    "share_left_without_failure_record": 0.020099918670849308,
+    "no_failure_within_F_days_per_year_10k_fleet": 141.4991254095524,
+    "still_reporting_after_F_days_per_year_10k_fleet": 136.03498507565672
+   },
+   "drives_at_first_alert": {
+    "n": 3938,
+    "failed_within_30_days": 839,
+    "failed_31_to_F_days": 1066,
+    "still_reporting_after_F_days": 1984,
+    "left_the_data_before_F_days_without_failure_record": 49,
+    "share_failed_within_30_days": 0.21305231081767395,
+    "share_failed_within_F_days": 0.4837480954799391,
+    "share_still_reporting_after_F_days": 0.5038090401218893,
+    "share_left_without_failure_record": 0.01244286439817166,
+    "no_failure_within_F_days_per_year_10k_fleet": 64.2115450798259,
+    "still_reporting_after_F_days_per_year_10k_fleet": 62.66389839565891
+   }
+  },
+  "270": {
+   "alerts": {
+    "n": 8607,
+    "failed_within_30_days": 1552,
+    "failed_31_to_F_days": 3361,
+    "still_reporting_after_F_days": 3454,
+    "left_the_data_before_F_days_without_failure_record": 240,
+    "share_failed_within_30_days": 0.18031834553270593,
+    "share_failed_within_F_days": 0.5708144533519228,
+    "share_still_reporting_after_F_days": 0.4013012664110608,
+    "share_left_without_failure_record": 0.027884280237016383,
+    "no_failure_within_F_days_per_year_10k_fleet": 116.67360921046574,
+    "still_reporting_after_F_days_per_year_10k_fleet": 109.09329892066829
+   },
+   "drives_at_first_alert": {
+    "n": 3938,
+    "failed_within_30_days": 839,
+    "failed_31_to_F_days": 1362,
+    "still_reporting_after_F_days": 1672,
+    "left_the_data_before_F_days_without_failure_record": 65,
+    "share_failed_within_30_days": 0.21305231081767395,
+    "share_failed_within_F_days": 0.5589131538852209,
+    "share_still_reporting_after_F_days": 0.4245810055865922,
+    "share_left_without_failure_record": 0.016505840528186898,
+    "no_failure_within_F_days_per_year_10k_fleet": 54.86249572240904,
+    "still_reporting_after_F_days_per_year_10k_fleet": 52.80949501892223
+   }
+  }
+ },
+ "without_start_up_cohort": {
+  "start_up_weeks": 4,
+  "first_alert_on_first_scored_monday": 314,
+  "drives_first_alerting_in_start_up_weeks": 621,
+  "start_up_first_alert_precision": 0.2286634460547504,
+  "start_up_never_failed_drives": 130,
+  "drives_first_alerting_later": 3317,
+  "later_weeks": 48,
+  "later_first_alerts_true": 697,
+  "later_first_alert_precision": 0.21012963521254147,
+  "later_never_failed_drives": 1219,
+  "later_share_never_failed": 0.36750075369309615,
+  "later_drives_alerted_per_year_10k_fleet": 113.03272184712992,
+  "later_never_failed_drives_per_year_10k_fleet": 41.539610470802344,
+  "all_first_alert_precision": 0.21305231081767395,
+  "all_never_failed_drives": 1349
+ },
+ "no_failure_record_before_data_end": {
+  "alerts": 2879,
+  "share_of_alerts": 0.334495178343209,
+  "drives": 1349,
+  "alerts_per_year_10k_fleet": 90.9321388513619,
+  "drives_per_year_10k_fleet": 42.60766075390316
+ }
+}

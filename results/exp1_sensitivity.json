@@ -1,0 +1,145 @@
+{
+ "quiet_period_2025": {
+  "7": {
+   "alerts": 19469,
+   "true_alerts": 3660,
+   "false_alarms": 15809,
+   "precision": 0.18799116544249833,
+   "recall": 0.3718144750254842,
+   "drives_alerted": 3938,
+   "first_alert_precision": 0.21305231081767395,
+   "never_failed_drives_alerted": 1349,
+   "false_alarms_per_1000_drive_years": 49.70687015028229,
+   "mean_fleet": 316609.73076923075,
+   "weeks": 52,
+   "alerts_per_year_10k_fleet": 614.9210876336106,
+   "false_alarms_per_year_10k_fleet": 499.32135571419946
+  },
+  "28": {
+   "alerts": 8607,
+   "true_alerts": 1552,
+   "false_alarms": 7055,
+   "precision": 0.18031834553270593,
+   "recall": 0.3488786952089704,
+   "drives_alerted": 3938,
+   "first_alert_precision": 0.21305231081767395,
+   "never_failed_drives_alerted": 1349,
+   "false_alarms_per_1000_drive_years": 22.18242576445326,
+   "mean_fleet": 316609.73076923075,
+   "weeks": 52,
+   "alerts_per_year_10k_fleet": 271.848877767861,
+   "false_alarms_per_year_10k_fleet": 222.8295378938375
+  },
+  "91": {
+   "alerts": 5367,
+   "true_alerts": 1003,
+   "false_alarms": 4364,
+   "precision": 0.1868828023104155,
+   "recall": 0.22145769622833844,
+   "drives_alerted": 3938,
+   "first_alert_precision": 0.21305231081767395,
+   "never_failed_drives_alerted": 1349,
+   "false_alarms_per_1000_drive_years": 13.721347418295396,
+   "mean_fleet": 316609.73076923075,
+   "weeks": 52,
+   "alerts_per_year_10k_fleet": 169.51468885559544,
+   "false_alarms_per_year_10k_fleet": 137.83530876948362
+  },
+  "once_per_drive": {
+   "alerts": 3938,
+   "true_alerts": 839,
+   "false_alarms": 3099,
+   "precision": 0.21305231081767395,
+   "recall": 0.18170234454638123,
+   "drives_alerted": 3938,
+   "first_alert_precision": 0.21305231081767395,
+   "never_failed_drives_alerted": 1349,
+   "false_alarms_per_1000_drive_years": 9.743917426511786,
+   "mean_fleet": 316609.73076923075,
+   "weeks": 52,
+   "alerts_per_year_10k_fleet": 124.38025800509314,
+   "false_alarms_per_year_10k_fleet": 97.88075661700955
+  }
+ },
+ "false_alarms_by_quarter": [
+  {
+   "quarter": "2025Q1",
+   "false_alarms": 1502,
+   "first": 1001,
+   "repeat": 501,
+   "per_10k_drives_per_week": 3.785597088467539,
+   "first_per_10k_drives_per_week": 2.522891268679099,
+   "repeat_per_10k_drives_per_week": 1.2627058197884402
+  },
+  {
+   "quarter": "2025Q2",
+   "false_alarms": 1484,
+   "first": 637,
+   "repeat": 847,
+   "per_10k_drives_per_week": 3.7018162098141536,
+   "first_per_10k_drives_per_week": 1.5889871466655092,
+   "repeat_per_10k_drives_per_week": 2.112829063148644
+  },
+  {
+   "quarter": "2025Q3",
+   "false_alarms": 1820,
+   "first": 691,
+   "repeat": 1129,
+   "per_10k_drives_per_week": 4.368724159716714,
+   "first_per_10k_drives_per_week": 1.6586749419583788,
+   "repeat_per_10k_drives_per_week": 2.7100492177583355
+  },
+  {
+   "quarter": "2025Q4",
+   "false_alarms": 2249,
+   "first": 770,
+   "repeat": 1479,
+   "per_10k_drives_per_week": 5.204552328661116,
+   "first_per_10k_drives_per_week": 1.7819054215513825,
+   "repeat_per_10k_drives_per_week": 3.4226469071097334
+  },
+  {
+   "quarter": "2026Q1",
+   "false_alarms": 2487,
+   "first": 787,
+   "repeat": 1700,
+   "per_10k_drives_per_week": 5.6931339019599765,
+   "first_per_10k_drives_per_week": 1.8015666991726986,
+   "repeat_per_10k_drives_per_week": 3.891567202787278
+  },
+  {
+   "quarter": "2026Q2",
+   "false_alarms": 2774,
+   "first": 839,
+   "repeat": 1935,
+   "per_10k_drives_per_week": 6.139827828072426,
+   "first_per_10k_drives_per_week": 1.8569991159887402,
+   "repeat_per_10k_drives_per_week": 4.282828712083686
+  },
+  {
+   "quarter": "2026Q3",
+   "false_alarms": 2176,
+   "first": 658,
+   "repeat": 1518,
+   "per_10k_drives_per_week": 6.795657150352354,
+   "first_per_10k_drives_per_week": 2.054936766972357,
+   "repeat_per_10k_drives_per_week": 4.740720383379997
+  }
+ ],
+ "accounting_restarted_2026": {
+  "running_since_2025": {
+   "alerts": 8687,
+   "false_alarms": 7437,
+   "precision": 0.1438931737078393,
+   "recall": 0.36242038216560507,
+   "false_alarms_per_1000_drive_years": 31.893093466694506
+  },
+  "restarted_january_2026": {
+   "alerts": 8897,
+   "false_alarms": 7623,
+   "precision": 0.14319433516915814,
+   "recall": 0.3614649681528662,
+   "false_alarms_per_1000_drive_years": 32.69074243601079
+  }
+ }
+}

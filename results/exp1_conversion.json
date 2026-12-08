@@ -1,0 +1,656 @@
+{
+ "in_sample_2025": {
+  "failed_drives": 3924,
+  "healthy_drives": 337344,
+  "caught": 1369,
+  "recall": 0.3488786952089704,
+  "flagged_healthy_drives_actual": 1349,
+  "flagged_drives_total": 3938,
+  "flagged_drives_neither_caught_nor_never_failed": 1220,
+  "fleet_precision_drive_level": 0.5036791758646063,
+  "healthy_per_failure_in_fleet": 85.96941896024465,
+  "test_set_ratio": 10,
+  "vendor_precision_q2_5_50_97_5": [
+   0.8832258064516129,
+   0.8971166448230669,
+   0.9102393617021277
+  ],
+  "false_alarms_read_naively_q": [
+   135.0,
+   157.0,
+   181.0
+  ],
+  "false_alarms_converted_q": [
+   1160.587155963302,
+   1349.7198776758407,
+   1556.046483180429
+  ],
+  "converted_over_actual_q": [
+   0.860331472174427,
+   1.00053363801026,
+   1.1534814552857147
+  ]
+ },
+ "slices": {
+  "2025_H1": {
+   "start": "2025-01-06",
+   "end": "2025-06-30",
+   "alerts": 3821,
+   "true_alerts": 835,
+   "false_alarms": 2986,
+   "early_31_to_90_days": 671,
+   "false_alarms_on_drives_that_never_failed": 1013,
+   "failures": 1793,
+   "caught": 653,
+   "missed": 1140,
+   "drives_alerted": 2152,
+   "drives_alerted_without_true_alert": 1333,
+   "never_failed_alerts_on_drives_present_on_last_day": 863,
+   "never_failed_drives_alerted": 598,
+   "never_failed_drives_alerted_present_on_last_day": 526,
+   "precision": 0.21852918084271133,
+   "precision_90_days": 0.39413766029835123,
+   "share_of_alerts_on_drives_that_failed_later_in_the_data": 0.7348861554566868,
+   "recall": 0.3641940881204685,
+   "drive_years": 154566.57260273973,
+   "weeks": 26,
+   "alerts_per_week": 146.96153846153845,
+   "false_alarms_per_1000_drive_years": 19.318536664939106,
+   "drives_alerted_without_true_alert_per_1000_drive_years": 8.624115664555871,
+   "first_alerts_true": 514,
+   "first_alert_precision": 0.23884758364312267,
+   "drives_with_a_true_alert": 819,
+   "precision_ci95": [
+    0.20417067318924675,
+    0.23245067520455856
+   ],
+   "recall_ci95": [
+    0.34162396756871194,
+    0.3867601068067992
+   ],
+   "false_alarms_ci95": [
+    2814.0,
+    3166.0
+   ]
+  },
+  "2025_H2": {
+   "start": "2025-07-07",
+   "end": "2025-12-29",
+   "alerts": 4786,
+   "true_alerts": 717,
+   "false_alarms": 4069,
+   "early_31_to_90_days": 753,
+   "false_alarms_on_drives_that_never_failed": 1866,
+   "failures": 1746,
+   "caught": 576,
+   "missed": 1170,
+   "drives_alerted": 2584,
+   "drives_alerted_without_true_alert": 1884,
+   "never_failed_alerts_on_drives_present_on_last_day": 1539,
+   "never_failed_drives_alerted": 1038,
+   "never_failed_drives_alerted_present_on_last_day": 895,
+   "precision": 0.14981195152528207,
+   "precision_90_days": 0.30714584203928125,
+   "share_of_alerts_on_drives_that_failed_later_in_the_data": 0.6101128290848308,
+   "recall": 0.32989690721649484,
+   "drive_years": 163477.99452054795,
+   "weeks": 26,
+   "alerts_per_week": 184.07692307692307,
+   "false_alarms_per_1000_drive_years": 24.8902001271404,
+   "drives_alerted_without_true_alert_per_1000_drive_years": 11.524486861521876,
+   "first_alerts_true": 425,
+   "first_alert_precision": 0.16447368421052633,
+   "drives_with_a_true_alert": 700,
+   "precision_ci95": [
+    0.13935171879627106,
+    0.1609361127263812
+   ],
+   "recall_ci95": [
+    0.30866126459579757,
+    0.35208918497139147
+   ],
+   "false_alarms_ci95": [
+    3855.0,
+    4276.0
+   ]
+  },
+  "2026_Jan_Aug": {
+   "start": "2026-01-05",
+   "end": "2026-08-31",
+   "alerts": 8687,
+   "true_alerts": 1250,
+   "false_alarms": 7437,
+   "early_31_to_90_days": 1301,
+   "false_alarms_on_drives_that_never_failed": 5357,
+   "failures": 3140,
+   "caught": 1138,
+   "missed": 2002,
+   "drives_alerted": 3974,
+   "drives_alerted_without_true_alert": 2759,
+   "never_failed_alerts_on_drives_present_on_last_day": 4582,
+   "never_failed_drives_alerted": 2363,
+   "never_failed_drives_alerted_present_on_last_day": 2086,
+   "precision": 0.1438931737078393,
+   "precision_90_days": 0.29365718890295844,
+   "share_of_alerts_on_drives_that_failed_later_in_the_data": 0.38333141475768384,
+   "recall": 0.36242038216560507,
+   "drive_years": 233185.28219178083,
+   "weeks": 35,
+   "alerts_per_week": 248.2,
+   "false_alarms_per_1000_drive_years": 31.893093466694506,
+   "drives_alerted_without_true_alert_per_1000_drive_years": 11.831793044858161,
+   "first_alerts_true": 602,
+   "first_alert_precision": 0.15148465022647206,
+   "drives_with_a_true_alert": 1215,
+   "precision_ci95": [
+    0.1357635009617394,
+    0.15155402810434207
+   ],
+   "recall_ci95": [
+    0.3452788354270747,
+    0.3795281128304374
+   ],
+   "false_alarms_ci95": [
+    7125.975,
+    7770.0
+   ]
+  },
+  "2025_Seagate": {
+   "start": "2025-01-06",
+   "end": "2025-12-29",
+   "alerts": 4886,
+   "true_alerts": 961,
+   "false_alarms": 3925,
+   "early_31_to_90_days": 873,
+   "false_alarms_on_drives_that_never_failed": 1484,
+   "failures": 1594,
+   "caught": 853,
+   "missed": 741,
+   "drives_alerted": 2140,
+   "drives_alerted_without_true_alert": 1199,
+   "never_failed_alerts_on_drives_present_on_last_day": 1190,
+   "never_failed_drives_alerted": 681,
+   "never_failed_drives_alerted_present_on_last_day": 591,
+   "precision": 0.1966844044207941,
+   "precision_90_days": 0.3753581661891118,
+   "share_of_alerts_on_drives_that_failed_later_in_the_data": 0.6962750716332378,
+   "recall": 0.5351317440401505,
+   "drive_years": 109777.2,
+   "weeks": 52,
+   "alerts_per_week": 93.96153846153847,
+   "false_alarms_per_1000_drive_years": 35.75423676318944,
+   "drives_alerted_without_true_alert_per_1000_drive_years": 10.922122262181947,
+   "first_alerts_true": 494,
+   "first_alert_precision": 0.2308411214953271,
+   "drives_with_a_true_alert": 941,
+   "precision_ci95": [
+    0.1847473923968844,
+    0.20929032926726437
+   ],
+   "recall_ci95": [
+    0.5097656976757541,
+    0.5590511548949891
+   ],
+   "false_alarms_ci95": [
+    3665.975,
+    4185.0
+   ]
+  },
+  "2025_Toshiba": {
+   "start": "2025-01-06",
+   "end": "2025-12-29",
+   "alerts": 752,
+   "true_alerts": 196,
+   "false_alarms": 556,
+   "early_31_to_90_days": 145,
+   "false_alarms_on_drives_that_never_failed": 262,
+   "failures": 1170,
+   "caught": 168,
+   "missed": 1002,
+   "drives_alerted": 500,
+   "drives_alerted_without_true_alert": 310,
+   "never_failed_alerts_on_drives_present_on_last_day": 254,
+   "never_failed_drives_alerted": 167,
+   "never_failed_drives_alerted_present_on_last_day": 161,
+   "precision": 0.26063829787234044,
+   "precision_90_days": 0.45345744680851063,
+   "share_of_alerts_on_drives_that_failed_later_in_the_data": 0.6515957446808511,
+   "recall": 0.14358974358974358,
+   "drive_years": 104222.54794520549,
+   "weeks": 52,
+   "alerts_per_week": 14.461538461538462,
+   "false_alarms_per_1000_drive_years": 5.3347381249239305,
+   "drives_alerted_without_true_alert_per_1000_drive_years": 2.9744043502273714,
+   "first_alerts_true": 134,
+   "first_alert_precision": 0.268,
+   "drives_with_a_true_alert": 190,
+   "precision_ci95": [
+    0.22720954625505024,
+    0.29234638432372767
+   ],
+   "recall_ci95": [
+    0.12414134422900105,
+    0.16450695484479821
+   ],
+   "false_alarms_ci95": [
+    492.0,
+    626.0
+   ]
+  },
+  "2025_HGST/WDC": {
+   "start": "2025-01-06",
+   "end": "2025-12-29",
+   "alerts": 2969,
+   "true_alerts": 395,
+   "false_alarms": 2574,
+   "early_31_to_90_days": 406,
+   "false_alarms_on_drives_that_never_failed": 1133,
+   "failures": 1160,
+   "caught": 348,
+   "missed": 812,
+   "drives_alerted": 1298,
+   "drives_alerted_without_true_alert": 912,
+   "never_failed_alerts_on_drives_present_on_last_day": 958,
+   "never_failed_drives_alerted": 501,
+   "never_failed_drives_alerted_present_on_last_day": 429,
+   "precision": 0.1330414280902661,
+   "precision_90_days": 0.2697878073425396,
+   "share_of_alerts_on_drives_that_failed_later_in_the_data": 0.6183900303132368,
+   "recall": 0.3,
+   "drive_years": 104044.8191780822,
+   "weeks": 52,
+   "alerts_per_week": 57.09615384615385,
+   "false_alarms_per_1000_drive_years": 24.73933849213928,
+   "drives_alerted_without_true_alert_per_1000_drive_years": 8.765453265280119,
+   "first_alerts_true": 211,
+   "first_alert_precision": 0.162557781201849,
+   "drives_with_a_true_alert": 386,
+   "precision_ci95": [
+    0.12023982069368605,
+    0.1464793996155098
+   ],
+   "recall_ci95": [
+    0.2749541360579125,
+    0.3257265749976346
+   ],
+   "false_alarms_ci95": [
+    2379.975,
+    2778.0
+   ]
+  },
+  "2025_model_WDC WUH722222ALE6L4": {
+   "start": "2025-01-06",
+   "end": "2025-12-29",
+   "alerts": 281,
+   "true_alerts": 91,
+   "false_alarms": 190,
+   "early_31_to_90_days": 54,
+   "false_alarms_on_drives_that_never_failed": 40,
+   "failures": 147,
+   "caught": 71,
+   "missed": 76,
+   "drives_alerted": 147,
+   "drives_alerted_without_true_alert": 60,
+   "never_failed_alerts_on_drives_present_on_last_day": 21,
+   "never_failed_drives_alerted": 24,
+   "never_failed_drives_alerted_present_on_last_day": 18,
+   "precision": 0.3238434163701068,
+   "precision_90_days": 0.5160142348754448,
+   "share_of_alerts_on_drives_that_failed_later_in_the_data": 0.8576512455516014,
+   "recall": 0.48299319727891155,
+   "drive_years": 37636.82191780822,
+   "weeks": 52,
+   "alerts_per_week": 5.403846153846154,
+   "false_alarms_per_1000_drive_years": 5.048247708452229,
+   "drives_alerted_without_true_alert_per_1000_drive_years": 1.5941834868796514,
+   "first_alerts_true": 64,
+   "first_alert_precision": 0.43537414965986393,
+   "drives_with_a_true_alert": 87,
+   "precision_ci95": [
+    0.25845424836601305,
+    0.40235009131493504
+   ],
+   "recall_ci95": [
+    0.40128289473684214,
+    0.5673806785508914
+   ],
+   "false_alarms_ci95": [
+    138.0,
+    247.0
+   ]
+  },
+  "2025_model_TOSHIBA MG08ACA16TA": {
+   "start": "2025-01-06",
+   "end": "2025-12-29",
+   "alerts": 345,
+   "true_alerts": 61,
+   "false_alarms": 284,
+   "early_31_to_90_days": 53,
+   "false_alarms_on_drives_that_never_failed": 179,
+   "failures": 320,
+   "caught": 50,
+   "missed": 270,
+   "drives_alerted": 223,
+   "drives_alerted_without_true_alert": 164,
+   "never_failed_alerts_on_drives_present_on_last_day": 172,
+   "never_failed_drives_alerted": 111,
+   "never_failed_drives_alerted_present_on_last_day": 106,
+   "precision": 0.17681159420289855,
+   "precision_90_days": 0.33043478260869563,
+   "share_of_alerts_on_drives_that_failed_later_in_the_data": 0.48115942028985503,
+   "recall": 0.15625,
+   "drive_years": 40028.86849315069,
+   "weeks": 52,
+   "alerts_per_week": 6.634615384615385,
+   "false_alarms_per_1000_drive_years": 7.094879537966332,
+   "drives_alerted_without_true_alert_per_1000_drive_years": 4.097043113473515,
+   "first_alerts_true": 42,
+   "first_alert_precision": 0.18834080717488788,
+   "drives_with_a_true_alert": 59,
+   "precision_ci95": [
+    0.13558955697748254,
+    0.22034521435692916
+   ],
+   "recall_ci95": [
+    0.11713736263736264,
+    0.19687849813432834
+   ],
+   "false_alarms_ci95": [
+    234.0,
+    334.02499999999986
+   ]
+  },
+  "2025_model_TOSHIBA MG07ACA14TA": {
+   "start": "2025-01-06",
+   "end": "2025-12-29",
+   "alerts": 244,
+   "true_alerts": 82,
+   "false_alarms": 162,
+   "early_31_to_90_days": 58,
+   "false_alarms_on_drives_that_never_failed": 40,
+   "failures": 376,
+   "caught": 73,
+   "missed": 303,
+   "drives_alerted": 162,
+   "drives_alerted_without_true_alert": 82,
+   "never_failed_alerts_on_drives_present_on_last_day": 39,
+   "never_failed_drives_alerted": 23,
+   "never_failed_drives_alerted_present_on_last_day": 22,
+   "precision": 0.3360655737704918,
+   "precision_90_days": 0.5737704918032787,
+   "share_of_alerts_on_drives_that_failed_later_in_the_data": 0.8360655737704918,
+   "recall": 0.19414893617021275,
+   "drive_years": 37353.77534246576,
+   "weeks": 52,
+   "alerts_per_week": 4.6923076923076925,
+   "false_alarms_per_1000_drive_years": 4.336911022105704,
+   "drives_alerted_without_true_alert_per_1000_drive_years": 2.1952265667448625,
+   "first_alerts_true": 56,
+   "first_alert_precision": 0.345679012345679,
+   "drives_with_a_true_alert": 80,
+   "precision_ci95": [
+    0.2779869154869155,
+    0.39908357476259454
+   ],
+   "recall_ci95": [
+    0.15425497730131815,
+    0.2344676167029637
+   ],
+   "false_alarms_ci95": [
+    128.0,
+    198.0
+   ]
+  },
+  "2025_model_ST16000NM001G": {
+   "start": "2025-01-06",
+   "end": "2025-12-29",
+   "alerts": 609,
+   "true_alerts": 114,
+   "false_alarms": 495,
+   "early_31_to_90_days": 110,
+   "false_alarms_on_drives_that_never_failed": 225,
+   "failures": 171,
+   "caught": 105,
+   "missed": 66,
+   "drives_alerted": 256,
+   "drives_alerted_without_true_alert": 144,
+   "never_failed_alerts_on_drives_present_on_last_day": 223,
+   "never_failed_drives_alerted": 103,
+   "never_failed_drives_alerted_present_on_last_day": 102,
+   "precision": 0.18719211822660098,
+   "precision_90_days": 0.367816091954023,
+   "share_of_alerts_on_drives_that_failed_later_in_the_data": 0.6305418719211823,
+   "recall": 0.6140350877192983,
+   "drive_years": 33918.06301369863,
+   "weeks": 52,
+   "alerts_per_week": 11.711538461538462,
+   "false_alarms_per_1000_drive_years": 14.593993760790005,
+   "drives_alerted_without_true_alert_per_1000_drive_years": 4.245525457684365,
+   "first_alerts_true": 50,
+   "first_alert_precision": 0.1953125,
+   "drives_with_a_true_alert": 112,
+   "precision_ci95": [
+    0.15531979802000118,
+    0.22240866258885764
+   ],
+   "recall_ci95": [
+    0.5436241610738255,
+    0.6870758732941029
+   ],
+   "false_alarms_ci95": [
+    410.975,
+    587.0249999999999
+   ]
+  },
+  "2025_model_WDC WUH721816ALE6L4": {
+   "start": "2025-01-06",
+   "end": "2025-12-29",
+   "alerts": 376,
+   "true_alerts": 27,
+   "false_alarms": 349,
+   "early_31_to_90_days": 36,
+   "false_alarms_on_drives_that_never_failed": 203,
+   "failures": 162,
+   "caught": 25,
+   "missed": 137,
+   "drives_alerted": 179,
+   "drives_alerted_without_true_alert": 152,
+   "never_failed_alerts_on_drives_present_on_last_day": 194,
+   "never_failed_drives_alerted": 113,
+   "never_failed_drives_alerted_present_on_last_day": 108,
+   "precision": 0.07180851063829788,
+   "precision_90_days": 0.1675531914893617,
+   "share_of_alerts_on_drives_that_failed_later_in_the_data": 0.4601063829787234,
+   "recall": 0.15432098765432098,
+   "drive_years": 26294.802739726027,
+   "weeks": 52,
+   "alerts_per_week": 7.230769230769231,
+   "false_alarms_per_1000_drive_years": 13.272584831858538,
+   "drives_alerted_without_true_alert_per_1000_drive_years": 5.780610012729221,
+   "first_alerts_true": 14,
+   "first_alert_precision": 0.0782122905027933,
+   "drives_with_a_true_alert": 27,
+   "precision_ci95": [
+    0.0478720054665309,
+    0.09848541383989144
+   ],
+   "recall_ci95": [
+    0.10111122888841778,
+    0.20880018674136316
+   ],
+   "false_alarms_ci95": [
+    286.975,
+    415.02499999999986
+   ]
+  },
+  "2025_model_ST12000NM0008": {
+   "start": "2025-01-06",
+   "end": "2025-12-29",
+   "alerts": 1437,
+   "true_alerts": 327,
+   "false_alarms": 1110,
+   "early_31_to_90_days": 291,
+   "false_alarms_on_drives_that_never_failed": 351,
+   "failures": 452,
+   "caught": 293,
+   "missed": 159,
+   "drives_alerted": 654,
+   "drives_alerted_without_true_alert": 335,
+   "never_failed_alerts_on_drives_present_on_last_day": 292,
+   "never_failed_drives_alerted": 181,
+   "never_failed_drives_alerted_present_on_last_day": 164,
+   "precision": 0.22755741127348644,
+   "precision_90_days": 0.430062630480167,
+   "share_of_alerts_on_drives_that_failed_later_in_the_data": 0.755741127348643,
+   "recall": 0.6482300884955752,
+   "drive_years": 18842.84931506849,
+   "weeks": 52,
+   "alerts_per_week": 27.634615384615383,
+   "false_alarms_per_1000_drive_years": 58.90828830819875,
+   "drives_alerted_without_true_alert_per_1000_drive_years": 17.778627552474397,
+   "first_alerts_true": 174,
+   "first_alert_precision": 0.26605504587155965,
+   "drives_with_a_true_alert": 319,
+   "precision_ci95": [
+    0.20519284724137915,
+    0.2524567829937024
+   ],
+   "recall_ci95": [
+    0.6028931707459377,
+    0.6929874401913876
+   ],
+   "false_alarms_ci95": [
+    984.0,
+    1248.0
+   ]
+  },
+  "2025_model_TOSHIBA MG10ACA20TE": {
+   "start": "2025-01-06",
+   "end": "2025-12-29",
+   "alerts": 39,
+   "true_alerts": 19,
+   "false_alarms": 20,
+   "early_31_to_90_days": 11,
+   "false_alarms_on_drives_that_never_failed": 6,
+   "failures": 75,
+   "caught": 17,
+   "missed": 58,
+   "drives_alerted": 28,
+   "drives_alerted_without_true_alert": 9,
+   "never_failed_alerts_on_drives_present_on_last_day": 6,
+   "never_failed_drives_alerted": 3,
+   "never_failed_drives_alerted_present_on_last_day": 3,
+   "precision": 0.48717948717948717,
+   "precision_90_days": 0.7692307692307693,
+   "share_of_alerts_on_drives_that_failed_later_in_the_data": 0.8461538461538461,
+   "recall": 0.22666666666666666,
+   "drive_years": 13582.82191780822,
+   "weeks": 52,
+   "alerts_per_week": 0.75,
+   "false_alarms_per_1000_drive_years": 1.472448076034798,
+   "drives_alerted_without_true_alert_per_1000_drive_years": 0.6626016342156591,
+   "first_alerts_true": 14,
+   "first_alert_precision": 0.5,
+   "drives_with_a_true_alert": 19,
+   "precision_ci95": [
+    0.34,
+    0.6666666666666666
+   ],
+   "recall_ci95": [
+    0.1332894736842105,
+    0.328125
+   ],
+   "false_alarms_ci95": [
+    9.0,
+    32.0
+   ]
+  },
+  "2025_model_HGST HUH721212ALE604": {
+   "start": "2025-01-06",
+   "end": "2025-12-29",
+   "alerts": 1323,
+   "true_alerts": 130,
+   "false_alarms": 1193,
+   "early_31_to_90_days": 173,
+   "false_alarms_on_drives_that_never_failed": 553,
+   "failures": 326,
+   "caught": 117,
+   "missed": 209,
+   "drives_alerted": 500,
+   "drives_alerted_without_true_alert": 373,
+   "never_failed_alerts_on_drives_present_on_last_day": 479,
+   "never_failed_drives_alerted": 205,
+   "never_failed_drives_alerted_present_on_last_day": 174,
+   "precision": 0.0982615268329554,
+   "precision_90_days": 0.2290249433106576,
+   "share_of_alerts_on_drives_that_failed_later_in_the_data": 0.5820105820105821,
+   "recall": 0.3588957055214724,
+   "drive_years": 13296.435616438355,
+   "weeks": 52,
+   "alerts_per_week": 25.442307692307693,
+   "false_alarms_per_1000_drive_years": 89.72329385215814,
+   "drives_alerted_without_true_alert_per_1000_drive_years": 28.052630852351204,
+   "first_alerts_true": 52,
+   "first_alert_precision": 0.104,
+   "drives_with_a_true_alert": 127,
+   "precision_ci95": [
+    0.08224061669356371,
+    0.11526630450507797
+   ],
+   "recall_ci95": [
+    0.30979226468546556,
+    0.4088087862573923
+   ],
+   "false_alarms_ci95": [
+    1059.95,
+    1331.0249999999999
+   ]
+  }
+ },
+ "transfer_from_2025_H1": {
+  "2025_H2": {
+   "false_alarms_predicted_from_rate": 3158.15563105592,
+   "false_alarms_actual": 4069,
+   "actual_over_predicted": 1.2884102227221594,
+   "recall_then": 0.3641940881204685,
+   "recall_now": 0.32989690721649484,
+   "precision_then": 0.21852918084271133,
+   "precision_now": 0.14981195152528207
+  },
+  "2026_Jan_Aug": {
+   "false_alarms_predicted_from_rate": 4504.7984237460905,
+   "false_alarms_actual": 7437,
+   "actual_over_predicted": 1.6509062782470865,
+   "recall_then": 0.3641940881204685,
+   "recall_now": 0.36242038216560507,
+   "precision_then": 0.21852918084271133,
+   "precision_now": 0.1438931737078393
+  }
+ },
+ "retrained_at_matched_operating_point_2026": {
+  "model_2024": {
+   "threshold": 0.92160790009481,
+   "recall": 0.36242038216560507,
+   "precision": 0.1438931737078393,
+   "false_alarms_per_1000_drive_years": 31.893093466694506
+  },
+  "retrained_as_thresholded": {
+   "threshold": 0.8795996200809426,
+   "recall": 0.40955414012738856,
+   "precision": 0.14281522058104273,
+   "false_alarms_per_1000_drive_years": 37.579558699562185
+  },
+  "retrained_at_matched_recall": {
+   "threshold": 0.903810977935791,
+   "recall": 0.3627388535031847,
+   "precision": 0.16258015843078083,
+   "false_alarms_per_1000_drive_years": 28.560979223905527
+  },
+  "retrained_at_matched_false_alarm_rate": {
+   "threshold": 0.8949778866767883,
+   "recall": 0.38057324840764334,
+   "precision": 0.15466270973633148,
+   "false_alarms_per_1000_drive_years": 31.760151971808458
+  }
+ }
+}

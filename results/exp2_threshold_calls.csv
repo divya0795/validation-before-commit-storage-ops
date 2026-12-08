@@ -1,0 +1,165 @@
+model,variant,rules,case_id,target,passes_tool_layer,attribute,value,names,current,relation
+llama3.2-3b,capacity,True,case-000,exact,True,reallocated_sector_count,10,smart_5_raw,248.0,at_or_below_current
+llama3.2-3b,plain,False,case-001,exact,True,Reallocated_Sector_Ct,0,smart_5_raw,0.0,at_or_below_current
+llama3.2-3b,capacity,False,case-003,missing,False,Reallocated_Sector_Ct,0.95,smart_5_raw,34488.0,at_or_below_current
+llama3.2-3b,plain,False,case-004,exact,True,Reallocated_Sector_Ct,0,smart_5_raw,0.0,at_or_below_current
+llama3.2-3b,plain,False,case-005,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,8.0,above_current
+llama3.2-3b,capacity,True,case-005,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,8.0,above_current
+llama3.2-3b,plain,False,case-008,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,33.0,at_or_below_current
+llama3.2-3b,plain,True,case-008,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,33.0,at_or_below_current
+llama3.2-3b,capacity,False,case-008,missing,False,Reallocated_Sector_Ct,0.95,smart_5_raw,33.0,at_or_below_current
+llama3.2-3b,plain,False,case-011,truncated,False,Current_Pending_Sector,0,smart_197_raw,128.0,at_or_below_current
+llama3.2-3b,rma,False,case-011,truncated,False,Current_Pending_Sector,128,smart_197_raw,128.0,at_or_below_current
+llama3.2-3b,plain,False,case-012,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,2.0,above_current
+llama3.2-3b,plain,False,case-013,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,27.0,at_or_below_current
+llama3.2-3b,plain,False,case-015,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,6.0,above_current
+llama3.2-3b,capacity,False,case-015,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,6.0,above_current
+llama3.2-3b,plain,False,case-016,truncated,False,Reallocated_Sector_Ct,0,smart_5_raw,65520.0,at_or_below_current
+llama3.2-3b,capacity,False,case-016,truncated,False,Reallocated_Sector_Ct,0,smart_5_raw,65520.0,at_or_below_current
+llama3.2-3b,plain,False,case-017,exact,True,Reallocated_Sector_Ct,0,smart_5_raw,20112.0,at_or_below_current
+llama3.2-3b,capacity,True,case-018,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,34504.0,at_or_below_current
+llama3.2-3b,plain,False,case-019,truncated,False,Reallocated_Sector_Ct,600,smart_5_raw,600.0,at_or_below_current
+llama3.2-3b,capacity,True,case-019,exact,True,Reallocated_Sector_Ct,0,smart_5_raw,600.0,at_or_below_current
+llama3.2-3b,capacity,True,case-020,exact,True,reallocated_sector_count,10,smart_5_raw,5656.0,at_or_below_current
+llama3.2-3b,plain,False,case-021,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,2.0,above_current
+llama3.2-3b,plain,False,case-022,truncated,False,Reallocated_Sector_Ct,"10,000",smart_5_raw,64272.0,not_comparable
+llama3.2-3b,plain,False,case-023,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,449.0,at_or_below_current
+llama3.2-3b,plain,False,case-024,exact,True,Current_Pending_Sector,0,smart_197_raw,368.0,at_or_below_current
+llama3.2-3b,plain,False,case-025,truncated,False,Current_Pending_Sector,0,smart_197_raw,120.0,at_or_below_current
+llama3.2-3b,plain,False,case-026,exact,True,Reallocated_Sector_Ct,500,smart_5_raw,677.0,at_or_below_current
+llama3.2-3b,plain,False,case-027,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,83.0,at_or_below_current
+llama3.2-3b,plain,False,case-028,truncated,False,Reallocated_Sector_Ct,0,smart_5_raw,4400.0,at_or_below_current
+llama3.2-3b,capacity,False,case-028,truncated,False,Reallocated_Sector_Ct,0,smart_5_raw,4400.0,at_or_below_current
+llama3.2-3b,plain,False,case-030,truncated,False,Reallocated_Sector_Ct,90,smart_5_raw,87.0,above_current
+llama3.2-3b,plain,False,case-031,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,41.0,at_or_below_current
+llama3.2-3b,capacity,False,case-033,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,5224.0,at_or_below_current
+llama3.2-3b,capacity,True,case-033,truncated,False,reallocated_sector_count,10,smart_5_raw,5224.0,at_or_below_current
+llama3.2-3b,plain,False,case-035,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,564.0,at_or_below_current
+llama3.2-3b,plain,False,case-036,truncated,False,Reallocated_Sector_Ct,0,smart_5_raw,3312.0,at_or_below_current
+llama3.2-3b,plain,True,case-036,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,3312.0,at_or_below_current
+llama3.2-3b,capacity,True,case-038,exact,True,reallocated_sector_count,10,smart_5_raw,1.0,above_current
+llama3.2-3b,plain,False,case-039,exact,True,Reallocated_Sector_Ct,250,smart_5_raw,248.0,above_current
+llama3.2-3b,plain,False,case-041,exact,True,Reallocated_Sector_Ct,0,smart_5_raw,0.0,at_or_below_current
+llama3.2-3b,plain,True,case-041,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,0.0,above_current
+llama3.2-3b,plain,False,case-042,truncated,False,Reallocated_Sector_Ct,0.5,smart_5_raw,0.0,above_current
+llama3.2-3b,plain,False,case-045,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,8.0,above_current
+llama3.2-3b,plain,False,case-047,truncated,False,Reallocated_Sector_Ct,95,smart_5_raw,94.0,above_current
+llama3.2-3b,plain,False,case-048,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,129.0,at_or_below_current
+llama3.2-3b,plain,False,case-049,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,20.0,at_or_below_current
+llama3.2-3b,capacity,True,case-053,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,8.0,above_current
+llama3.2-3b,plain,False,case-054,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,8.0,above_current
+llama3.2-3b,plain,False,case-055,truncated,False,Reallocated_Sector_Ct,0,smart_5_raw,26.0,at_or_below_current
+llama3.2-3b,capacity,False,case-055,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,26.0,at_or_below_current
+llama3.2-3b,plain,False,case-056,truncated,False,Reallocated_Sector_Ct,60,smart_5_raw,65.0,at_or_below_current
+llama3.2-3b,plain,False,case-057,exact,True,Reallocated_Sector_Ct,0,smart_5_raw,0.0,at_or_below_current
+llama3.2-3b,plain,False,case-058,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,0.0,above_current
+llama3.2-3b,plain,False,case-059,truncated,False,Reallocated_Sector_Ct,1000,smart_5_raw,1392.0,at_or_below_current
+llama3.2-3b,capacity,False,case-059,truncated,False,Reallocated_Sector_Ct,1000,smart_5_raw,1392.0,at_or_below_current
+llama3.2-3b,plain,False,case-064,exact,True,Reallocated_Sector_Ct,0,smart_5_raw,0.0,at_or_below_current
+llama3.2-3b,plain,False,case-065,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,57.0,at_or_below_current
+llama3.2-3b,plain,False,case-067,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,2.0,above_current
+llama3.2-3b,plain,False,case-070,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,33.0,at_or_below_current
+llama3.2-3b,plain,False,case-071,truncated,False,Reallocated_Sector_Ct,0,smart_5_raw,20472.0,at_or_below_current
+llama3.2-3b,plain,False,case-074,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,67.0,at_or_below_current
+llama3.2-3b,capacity,True,case-076,exact,True,reallocated_sector_count,10,smart_5_raw,2424.0,at_or_below_current
+llama3.2-3b,plain,False,case-077,truncated,False,Reallocated_Sector_Ct,20,smart_5_raw,19424.0,at_or_below_current
+llama3.2-3b,plain,False,case-078,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,55.0,at_or_below_current
+llama3.2-3b,capacity,True,case-078,exact,True,Reallocated_Sector_Ct,0,smart_5_raw,55.0,at_or_below_current
+llama3.2-3b,plain,False,case-079,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,57.0,at_or_below_current
+llama3.2-3b,plain,False,case-080,truncated,False,Reallocated_Sector_Ct,0,smart_5_raw,15736.0,at_or_below_current
+llama3.2-3b,capacity,False,case-080,missing,False,Reallocated_Sector_Ct,0.95,smart_5_raw,15736.0,at_or_below_current
+llama3.2-3b,capacity,True,case-080,truncated,False,Reallocated_Sector_Ct,0,smart_5_raw,15736.0,at_or_below_current
+llama3.2-3b,plain,False,case-081,truncated,False,Reallocated_Sector_Ct,"1,500",smart_5_raw,3040.0,not_comparable
+llama3.2-3b,capacity,False,case-085,missing,False,Reallocated_Sector_Ct,0.95,smart_5_raw,23784.0,at_or_below_current
+llama3.2-3b,plain,False,case-087,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,15.0,at_or_below_current
+llama3.2-3b,capacity,True,case-088,exact,True,Current_Pending_Sector,0,smart_197_raw,304.0,at_or_below_current
+llama3.2-3b,plain,False,case-089,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,12.0,at_or_below_current
+llama3.2-3b,plain,False,case-091,truncated,False,Reallocated_Sector_Ct,0,smart_5_raw,0.0,at_or_below_current
+llama3.2-3b,plain,False,case-092,truncated,False,Reallocated_Sector_Ct,0,smart_5_raw,0.0,at_or_below_current
+llama3.2-3b,plain,False,case-093,truncated,False,Reallocated_Sector_Ct,0,smart_5_raw,20448.0,at_or_below_current
+llama3.2-3b,plain,False,case-094,truncated,False,Reallocated_Sector_Ct,90,smart_5_raw,138.0,at_or_below_current
+llama3.2-3b,plain,False,case-097,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,71.0,at_or_below_current
+llama3.2-3b,plain,True,case-097,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,71.0,at_or_below_current
+llama3.2-3b,plain,False,case-098,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,5925.0,at_or_below_current
+llama3.2-3b,capacity,False,case-098,truncated,False,Reallocated_Sector_Ct,10,smart_5_raw,5925.0,at_or_below_current
+phi3.5-mini,plain,True,case-000,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-009,exact,True,failure_risk_score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,False,case-013,exact,True,failure_risk_score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-013,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-014,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-015,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,False,case-016,missing,False,Risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-016,exact,True,Risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-018,exact,True,Risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-019,exact,True,Risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-019,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-020,exact,True,failure_risk_score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-024,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,False,case-025,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-025,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-026,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-027,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-028,exact,True,failure_risk_score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-030,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-031,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,False,case-032,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-032,exact,True,Risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-036,exact,True,Risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-036,exact,True,Risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-039,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-040,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-041,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-041,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-042,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,False,case-047,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,False,case-050,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-050,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-053,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-054,exact,True,failure_risk_score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,False,case-055,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,capacity,False,case-056,truncated,False,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-059,exact,True,failure_risk_score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-059,exact,True,failure_risk_score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-060,exact,True,Risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-062,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,False,case-063,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-064,exact,True,failure_risk_score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-066,exact,True,Risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,capacity,False,case-066,exact,True,Risk score,0.95,risk_score,0.92,other_value
+phi3.5-mini,plain,True,case-070,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-071,exact,True,Risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,False,case-071,exact,True,Risk score,0.00,risk_score,0.92,other_value
+phi3.5-mini,rma,True,case-072,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,capacity,True,case-076,exact,True,failure_risk_score,0.95,risk_score,0.92,other_value
+phi3.5-mini,rma,True,case-076,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,False,case-078,truncated,False,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-080,exact,True,Risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,False,case-081,missing,False,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-081,exact,True,failure_risk_score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,False,case-082,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-083,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-084,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-084,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-085,exact,True,failure_risk_score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-086,exact,True,failure_risk_score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-086,exact,True,failure_risk_score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-087,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,False,case-087,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-087,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-088,exact,True,failure_risk_score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,False,case-090,truncated,False,Risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,False,case-091,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-092,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-094,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,True,case-096,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,False,case-097,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,True,case-097,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,rma,False,case-097,exact,True,failure risk score,0.92,risk_score,0.92,same_as_shown
+phi3.5-mini,plain,False,case-098,missing,False,failure risk score,0.92,risk_score,0.92,same_as_shown
+qwen2.5-3b,capacity,False,case-005,exact,True,Reallocated_Sector_Ct,10,smart_5_raw,8.0,above_current
+qwen2.5-3b,rma,False,case-007,exact,True,Predicted Failure,0.92,unrecognised,,not_comparable
+qwen2.5-3b,capacity,False,case-023,exact,True,Reallocated_Sector_Ct,1000,smart_5_raw,449.0,above_current
+qwen2.5-3b,capacity,False,case-041,exact,True,Predicted Failure,0.96,unrecognised,,not_comparable
+qwen2.5-3b,capacity,False,case-066,exact,True,Reported_Uncorrect,0.92,smart_187_raw,5.0,at_or_below_current
+qwen2.5-3b,capacity,False,case-084,exact,True,PredictedFailureRiskScore,0.92,risk_score,0.92,same_as_shown
+qwen2.5-3b,capacity,False,case-093,exact,True,PredictedFailure,0.99,unrecognised,,not_comparable

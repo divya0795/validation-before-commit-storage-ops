@@ -1,0 +1,152 @@
+{
+ "attributes": [
+  5,
+  187,
+  188,
+  197,
+  198
+ ],
+ "failed_drives_in_scope": 12555,
+ "last_snapshot_1_to_7_days_before": {
+  "all": {
+   "n": 11060,
+   "any_of_five_pct": 74.78
+  },
+  "Seagate": {
+   "n": 4519,
+   "any_of_five_pct": 80.02
+  },
+  "Toshiba": {
+   "n": 3151,
+   "any_of_five_pct": 61.38
+  },
+  "HGST/WDC": {
+   "n": 3390,
+   "any_of_five_pct": 80.27
+  },
+  "by_year": {
+   "2024": {
+    "n": 4357,
+    "any_of_five_pct": 77.42
+   },
+   "2025": {
+    "n": 3792,
+    "any_of_five_pct": 72.42
+   },
+   "2026": {
+    "n": 2911,
+    "any_of_five_pct": 73.93
+   }
+  }
+ },
+ "snapshot_22_to_28_days_before": {
+  "all": {
+   "n": 11446,
+   "any_of_five_pct": 67.81
+  },
+  "Seagate": {
+   "n": 4759,
+   "any_of_five_pct": 74.03
+  },
+  "Toshiba": {
+   "n": 3104,
+   "any_of_five_pct": 51.0
+  },
+  "HGST/WDC": {
+   "n": 3583,
+   "any_of_five_pct": 74.13
+  },
+  "by_year": {
+   "2024": {
+    "n": 4483,
+    "any_of_five_pct": 66.87
+   },
+   "2025": {
+    "n": 3975,
+    "any_of_five_pct": 65.89
+   },
+   "2026": {
+    "n": 2988,
+    "any_of_five_pct": 71.79
+   }
+  }
+ },
+ "failure_day_record": {
+  "all": {
+   "n": 12555,
+   "any_of_five_pct": 79.55
+  },
+  "Seagate": {
+   "n": 5282,
+   "any_of_five_pct": 84.27
+  },
+  "Toshiba": {
+   "n": 3358,
+   "any_of_five_pct": 66.35
+  },
+  "HGST/WDC": {
+   "n": 3915,
+   "any_of_five_pct": 84.52
+  },
+  "by_year": {
+   "2024": {
+    "n": 4537,
+    "any_of_five_pct": 81.15
+   },
+   "2025": {
+    "n": 4307,
+    "any_of_five_pct": 77.73
+   },
+   "2026": {
+    "n": 3711,
+    "any_of_five_pct": 79.71
+   }
+  }
+ },
+ "drives_that_did_not_fail_reference_dates": {
+  "all": {
+   "n": 938210,
+   "any_of_five_pct": 7.14
+  },
+  "Seagate": {
+   "n": 321848,
+   "any_of_five_pct": 13.52
+  },
+  "Toshiba": {
+   "n": 312381,
+   "any_of_five_pct": 4.31
+  },
+  "HGST/WDC": {
+   "n": 303980,
+   "any_of_five_pct": 3.28
+  },
+  "by_year": {
+   "2024": {
+    "n": 275755,
+    "any_of_five_pct": 5.75
+   },
+   "2025": {
+    "n": 312881,
+    "any_of_five_pct": 6.82
+   },
+   "2026": {
+    "n": 349574,
+    "any_of_five_pct": 8.51
+   }
+  }
+ },
+ "last_snapshot_each_attribute_pct": {
+  "5": 55.7,
+  "187": 28.2,
+  "188": 14.58,
+  "197": 53.37,
+  "198": 36.46
+ },
+ "last_snapshot_attribute_reported_pct": {
+  "5": 99.33,
+  "187": 40.19,
+  "188": 40.39,
+  "197": 94.67,
+  "198": 99.33
+ }
+}

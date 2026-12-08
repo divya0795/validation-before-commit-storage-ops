@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this companion archive, please cite the manuscript referenced under preferred-citation."
+title: "Companion archive for: Validation Before Commit in Storage Operations: What an AI Assistant May Do With a Drive-Failure Alert"
+type: software
+license: MIT
+repository-code: "https://github.com/divya0795/validation-before-commit-storage-ops"
+authors:
+  - family-names: Chukkapalli
+    given-names: Divya
+    orcid: "https://orcid.org/0009-0005-4691-3395"
+    affiliation: "Microsoft, Morrisville, NC, USA (work performed independently)"
+    email: divya.95j@gmail.com
+  - family-names: Mishra
+    given-names: Sanjay
+    orcid: "https://orcid.org/0009-0006-7854-996X"
+    affiliation: "Fidelity Investments, Raleigh, NC, USA (work performed independently)"
+preferred-citation:
+  type: article
+  title: "Validation Before Commit in Storage Operations: What an AI Assistant May Do With a Drive-Failure Alert"
+  authors:
+    - family-names: Chukkapalli
+      given-names: Divya
+    - family-names: Mishra
+      given-names: Sanjay
+  year: 2026
+  status: "preprint"

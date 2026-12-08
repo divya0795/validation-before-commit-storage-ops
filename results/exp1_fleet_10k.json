@@ -1,0 +1,72 @@
+{
+ "hgb": {
+  "alerts_per_year": 271.848877767861,
+  "alerts_per_week": 5.227863033997327,
+  "true_alerts_per_year": 49.0193398740235,
+  "false_alarms_per_year": 222.8295378938375,
+  "false_alarms_per_week": 4.285183421035336,
+  "false_alarms_on_never_failed_drives_per_year": 90.9321388513619,
+  "drives_alerted_per_year": 124.38025800509314,
+  "never_failed_drives_alerted_per_year": 42.60766075390316,
+  "failures_per_year": 135.03700516996636,
+  "recall": 0.3488786952089704,
+  "precision": 0.18031834553270593,
+  "missed_per_year": 87.9254710013415
+ },
+ "rf": {
+  "alerts_per_year": 520.1987936373499,
+  "alerts_per_week": 10.003822954564422,
+  "true_alerts_per_year": 63.453514050846145,
+  "false_alarms_per_year": 456.7452795865038,
+  "false_alarms_per_week": 8.783563068971226,
+  "false_alarms_on_never_failed_drives_per_year": 223.27172266074237,
+  "drives_alerted_per_year": 200.37286866031258,
+  "never_failed_drives_alerted_per_year": 90.55312333687202,
+  "failures_per_year": 135.03700516996636,
+  "recall": 0.44367991845056065,
+  "precision": 0.12197935640558591,
+  "missed_per_year": 75.12379772834775
+ },
+ "lr": {
+  "alerts_per_year": 292.4104694289366,
+  "alerts_per_week": 5.623278258248781,
+  "true_alerts_per_year": 43.93421505461772,
+  "false_alarms_per_year": 248.47625437431887,
+  "false_alarms_per_week": 4.7783895071984395,
+  "false_alarms_on_never_failed_drives_per_year": 112.25176154141722,
+  "drives_alerted_per_year": 109.72499144481807,
+  "never_failed_drives_alerted_per_year": 39.25969037590929,
+  "failures_per_year": 135.03700516996636,
+  "recall": 0.3121814475025484,
+  "precision": 0.15024843378699504,
+  "missed_per_year": 92.88095742959716
+ },
+ "rule_any_nonzero": {
+  "alerts_per_year": 10066.778403355842,
+  "alerts_per_week": 193.59189237222773,
+  "true_alerts_per_year": 102.58686592192548,
+  "false_alarms_per_year": 9964.191537433917,
+  "false_alarms_per_week": 191.61906802757534,
+  "false_alarms_on_never_failed_drives_per_year": 8937.691185690512,
+  "drives_alerted_per_year": 1001.1694815249981,
+  "never_failed_drives_alerted_per_year": 832.8234238390797,
+  "failures_per_year": 135.03700516996636,
+  "recall": 0.7056574923547401,
+  "precision": 0.010190635157691294,
+  "missed_per_year": 39.74713072663383
+ },
+ "rule_any_rising": {
+  "alerts_per_year": 1811.9152516450426,
+  "alerts_per_week": 34.84452407009697,
+  "true_alerts_per_year": 78.96156551872343,
+  "false_alarms_per_year": 1732.9536861263193,
+  "false_alarms_per_week": 33.32603242550614,
+  "false_alarms_on_never_failed_drives_per_year": 1228.0734361996017,
+  "drives_alerted_per_year": 611.0045939838818,
+  "never_failed_drives_alerted_per_year": 454.21850948990465,
+  "failures_per_year": 135.03700516996636,
+  "recall": 0.5519877675840978,
+  "precision": 0.04357906113270696,
+  "missed_per_year": 60.49823014495435
+ }
+}
