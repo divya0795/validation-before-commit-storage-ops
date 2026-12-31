@@ -3,7 +3,7 @@
 2026-12-30 23:34:01 qwen2.5-3b end (status 0)
 2026-12-30 23:35:01 llama3.2-3b begin
 2026-12-30 23:58:31 stopped by hand: llama3.2-3b was running with the date of the day in its prompts (see R1_PROTOCOL.md, Deviations); to be run again with the date fixed
-2026-12-31 00:15:49 start on Divyas-Mac-Studio, commit 01adeade, models: llama3.2-3b
+2026-12-31 00:15:49 start on studio-1, commit 01adeade, models: llama3.2-3b
 2026-12-31 00:16:49 llama3.2-3b begin
 2026-12-31 01:51:44 llama3.2-3b end (status 0)
     1050 ../results/exp2_r1_run1_llama3.2-3b.jsonl

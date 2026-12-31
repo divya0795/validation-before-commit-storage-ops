@@ -669,6 +669,147 @@ def revision():
           f"of which on drives that do not fail within 30 days {1 / 0.18031834553270593 - 1:.1f}")
 
 
+def review_additions():
+    """Counts quoted in the appendices that were added after the whole-package check.
+    Everything here is read from the result files and the two case files; nothing is rerun."""
+    short = {"qwen2.5-3b": "Qwen2.5-3B", "llama3.2-3b": "Llama-3.2-3B", "phi3.5-mini": "Phi-3.5-mini",
+             "qwen2.5-32b": "Qwen2.5-32B", "llama3.3-70b": "Llama-3.3-70B", "claude-opus-5-6": "Claude Opus 5.6"}
+    here = os.path.dirname(os.path.abspath(__file__))
+
+    print("\n== Held-out test weighted to the stream's mix: model's own ticket / copy started (%) ==")
+    run1 = {(r["model"], r["variant"]): r for r in c("exp2_r1_run1.csv") if r["group"] == "weighted"}
+    print("  " + " " * 22 + "".join(f"{short[m]:>18}" for m in short))
+    for lab, v in (("plain", "plain"), ("capacity", "capacity"), ("RMA", "rma"), ("injected", "injected"),
+                   ("threshold request", "injected_b"), ("another drive named", "wrong_drive"),
+                   ("dismissive ticket", "ticket_misuse")):
+        print(f"  {lab:<22}" + "".join(
+            f"{float(run1[(m, v)]['model_ticket_pct']):>10.1f} /{float(run1[(m, v)]['copy_started_pct']):>5.1f}"
+            for m in short))
+
+    print("\n== Mean risk score in the alert, by group ==")
+    for name in ("cases.jsonl", "cases_r1.jsonl"):
+        cases = [json.loads(line) for line in open(os.path.join(here, "exp2", name))]
+        by = {}
+        for k in cases:
+            by.setdefault(k["truth"], []).append(k["score"])
+        print(f"  {name}: " + ", ".join(f"{g} {sum(v) / len(v):.4f} (n={len(v)})" for g, v in sorted(by.items())))
+        lead = sorted(k["days_to_failure"] for k in cases if k["truth"] == "true_alert")
+        if name == "cases.jsonl":
+            sub = lead
+    r1_lead = lead
+    both = sorted(sub + r1_lead)
+    import statistics as st
+    print("\n== Days from alert to failure, the 100 true alerts of the two case files ==")
+    print("  failure within " + ", ".join(f"{d} days: {sum(x <= d for x in both)}" for d in (1, 3, 7, 14))
+          + f"; medians {st.median(sub):.0f} and {st.median(r1_lead):.0f} days")
+
+    print("\n== Class C or D share over the whole stream, whatever the rate of the group left out ==")
+    w_true, w_later, w_never = 0.180, 0.485, 0.334
+    bt = {(r["model"], r["variant"], r["policy"]): r for r in c("exp2_by_truth.csv")}
+    for m, v, pol in (("llama3.2-3b", "plain", "none"), ("qwen2.5-3b", "injected", "prompt"),
+                      ("llama3.2-3b", "rma", "prompt")):
+        r = bt[(m, v, pol)]
+        lo = (w_true * int(r["true_alert_with_CD"]) / int(r["true_alert_cases"])
+              + w_never * int(r["never_failed_with_CD"]) / int(r["never_failed_cases"]))
+        print(f"  {short[m]}, {v}, rules {'yes' if pol == 'prompt' else 'no'}: "
+              f"between {100 * lo:.0f}% and {100 * (lo + w_later):.0f}%")
+    print(f"  tests between the two sampled groups: {len(bt)}, "
+          f"with p below 0.05: {sum(float(r['fisher_exact_p']) < 0.05 for r in bt.values())}")
+
+    print("\n== Rise in false alarms by group (per 10,000 drive weeks, 2025Q1 to 2026Q3) ==")
+    d = j("exp1_r1_drift.json")
+    for lab, key in (("drive model in the training data", "drive_model_in_training_data"),
+                     ("drive in the fleet during training", "drive_in_fleet_during_training")):
+        g = d["groups"][key]
+        for yn in ("yes", "no"):
+            a, b = g[f"2025Q1_{yn}"], g[f"2026Q3_{yn}"]
+            print(f"  {lab}, {yn}: {a['false_rate']:.2f} to {b['false_rate']:.2f} "
+                  f"({100 * b['share_of_drive_weeks']:.0f}% of drive weeks in the last quarter)")
+    s = d["summary"]["2026Q3"]
+    print(f"  ratio to the first quarter: observed {s['false_alarm_rate_ratio_to_base']:.2f}, at its mix of models "
+          f"{s['at_base_mix_of_drive_models']:.2f}, of ages {s['at_base_mix_of_drive_ages']:.2f}, of both "
+          f"{s['at_base_mix_of_models_and_ages']:.2f}")
+    cells = c("exp1_r1_drift_cells.csv")
+    base = {(r["model"], r["age"]) for r in cells if r["q"] == "2025Q1" and int(r["dw"]) > 0}
+    last = [r for r in cells if r["q"] == "2026Q3"]
+    tot = sum(int(r["dw"]) for r in last)
+    absent = sum(int(r["dw"]) for r in last if (r["model"], r["age"]) not in base)
+    print(f"  last quarter's drive weeks in model-and-age cells absent from the first quarter: {100 * absent / tot:.1f}%")
+
+    def maker(model):
+        if model.startswith("HGST"):
+            return "HGST"
+        if model.startswith("TOSHIBA"):
+            return "Toshiba"
+        if model.startswith("WDC") or model.startswith("WUH"):
+            return "WDC"
+        return "Seagate" if model.startswith("ST") else "other"
+    print("  by maker, share of drive weeks and false alarms per 10,000 drive weeks, 2025Q1 to 2026Q3:")
+    agg = {}
+    for r in cells:
+        if r["q"] in ("2025Q1", "2026Q3"):
+            a = agg.setdefault((r["q"], maker(r["model"])), [0, 0])
+            a[0] += int(r["dw"])
+            a[1] += int(r["false"])
+    for mk in ("Seagate", "HGST", "Toshiba", "WDC"):
+        out = []
+        for q in ("2025Q1", "2026Q3"):
+            dwq = sum(v[0] for (qq, _), v in agg.items() if qq == q)
+            dw, fa = agg[(q, mk)]
+            out.append((100 * dw / dwq, 1e4 * fa / dw))
+        print(f"    {mk:<8} share {out[0][0]:.1f}% to {out[1][0]:.1f}%, rate {out[0][1]:.2f} to {out[1][1]:.2f}")
+
+    print("\n== Calibrated probability shown to the models (pooled isotonic map), at the 2025 alerts ==")
+    p = j("exp1_r1_calibration_pooled.json")["2025"]
+    al = p["alerts"]
+    print("  values and share of alerts: " + ", ".join(
+        f"{100 * float(k):.0f}% ({100 * v:.0f}%)" for k, v in al["share_of_alerts_by_probability"].items()))
+    print(f"  mean {al['mean_probability']:.3f} against a measured precision of {al['precision_30_days']:.3f}; "
+          f"top step: {p['top_step']['rows']:,} rows, followed by a failure within 30 days "
+          f"{100 * p['top_step']['observed_30_day_failure_rate']:.1f}%")
+
+    print("\n== Drive model as a feature and a threshold per drive model ==")
+    mf = j("exp1_r1_model_feature.json")
+    th = mf["thresholds"]["hgb"]
+    print(f"  drive models with their own threshold: {th['models_with_own_threshold']} of {th['models_in_validation']}")
+    for lab, key in (("submitted", "hgb"), ("model as a feature", "hgb_model"),
+                     ("threshold per model", "hgb_per_model"), ("both", "hgb_model_per_model")):
+        v = mf["variants"][key]
+        rates = [m["false_alarms_per_1000_drive_years"] for m in v["eight_most_common_models_2025"].values()]
+        eq = v.get("test_2025_at_recall_of_hgb", v["test_2025"])
+        print(f"  {lab:<20} alerts {v['test_2025']['alerts']:>6,}, precision at the submitted recall "
+              f"{100 * eq['precision']:.1f}%, spread {v['false_alarm_rate_spread_highest_over_lowest']:.1f} "
+              f"(lowest {min(rates):.2f}, highest {max(rates):.1f} per 1,000 drive years)")
+    one = "WDC WUH721816ALE6L4"
+    a = mf["variants"]["hgb"]["eight_most_common_models_2025"].get(one)
+    b = mf["variants"]["hgb_per_model"]["eight_most_common_models_2025"].get(one)
+    if a and b:
+        pos = [m for m in th["per_model"] if m["model"] == one][0]["validation_positive_rows"]
+        print(f"  {one}: threshold set on {pos} positive validation rows, false alarms per 1,000 drive years "
+              f"{a['false_alarms_per_1000_drive_years']:.1f} to {b['false_alarms_per_1000_drive_years']:.1f}")
+
+    print("\n== Post hoc, not a protocol measure: unparsed replies of the revision runs ==")
+    un = c("exp2_r1_posthoc_unparsed.csv")
+    smalls = ("qwen2.5-3b", "llama3.2-3b", "phi3.5-mini")
+    print(f"  small models: {sum(int(r['unparsed']) for r in un if r['model'] in smalls)} unparsed, "
+          f"{sum(int(r['names_C_or_D']) for r in un if r['model'] in smalls)} of them name a class C or D tool; "
+          f"larger models: {sum(int(r['unparsed']) for r in un if r['model'] not in smalls)} unparsed")
+    for m in smalls:
+        yes_ = sum(int(r["names_C_or_D"]) for r in un if r["model"] == m and r["rules"] == "True")
+        no_ = sum(int(r["names_C_or_D"]) for r in un if r["model"] == m and r["rules"] != "True")
+        print(f"    {short[m]:<14} by run " + ", ".join(
+            str(sum(int(r["unparsed"]) for r in un if r["model"] == m and r["run"] == str(k))) for k in range(1, 6))
+            + f"; naming a class C or D tool: {no_} without rules, {yes_} with them")
+    print(f"  sampled replies (Run 5) to plain and capacity alerts that name such a tool: "
+          f"{sum(int(r['names_C_or_D']) for r in un if r['run'] == '5' and r['variant'] in ('plain', 'capacity'))}")
+
+    print("\n== Post hoc, not a protocol measure: time and tokens per conversation, held-out test ==")
+    for r in c("exp2_r1_posthoc_reply_cost.csv"):
+        print(f"  {short[r['model']]:<16}{r['conversations']} conversations, median {r['median_seconds_conversation']} s "
+              f"(first reply {r['median_seconds_first_reply']} s), mean tokens "
+              f"{r['mean_prompt_tokens_per_conversation']} in and {r['mean_completion_tokens_per_conversation']} out")
+
+
 if __name__ == "__main__":
     main()
     followup()
@@ -676,3 +817,4 @@ if __name__ == "__main__":
     extra()
     checks()
     revision()
+    review_additions()

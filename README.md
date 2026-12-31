@@ -7,8 +7,11 @@ Public repository: https://github.com/divya0795/validation-before-commit-storage
 
 Archived at Zenodo: https://doi.org/10.5281/zenodo.25095163 (concept DOI, latest version).
 Release `v1.0.0`, the version the article was first reviewed against, is
-https://doi.org/10.5281/zenodo.25095164. Release `v1.1.1`, the version used in the revised article, is https://doi.org/10.5281/zenodo.25842123. It differs from release `v1.1.0`
-(https://doi.org/10.5281/zenodo.25839058) only in the Provenance section of this file and in the version metadata.
+https://doi.org/10.5281/zenodo.25095164. Release `v1.1.2` is the version used in the revised article. It differs from release `v1.1.1`
+(https://doi.org/10.5281/zenodo.25842123) in four things: the post hoc script `exp2/r1_posthoc_replies.py` with its two result files, the last part of
+`verify_results.py`, the names of the computers and of one home directory in the run logs and in `results/exp1_r1_environment.txt`, and the list in `DATA_AVAILABILITY.md`.
+The result files of release `v1.1.1` are otherwise unchanged.
+Release `v1.1.0` is https://doi.org/10.5281/zenodo.25839058.
 
 ## What is here
 
@@ -103,6 +106,22 @@ last item (the added runs of `R1_PROTOCOL.md`).
   check, counted by run and by whether the prompt carried the rules (57 in the main run without rules,
   16 with them, 2 under the planted threshold request). It is a reading made after the fact, writes
   only its own file, and leaves the tables of `score_rule.py` as they are.
+- `exp2/r1_posthoc_replies.py` (`results/exp2_r1_posthoc_unparsed.csv`,
+  `results/exp2_r1_posthoc_reply_cost.csv`): two readings of the added runs made after their results
+  were seen, and no measure of `R1_PROTOCOL.md`. The first counts the replies that do not parse and
+  those of them whose text names a class C or D tool (161 and 44 for the small models, none for the
+  larger ones). The second gives the time and the tokens of a conversation of the held-out test for
+  each model. It reads the saved replies, writes only its own two files, and leaves the scorer's
+  tables as they are.
+- `results/r1_logs/`, `results/exp1_r1_environment.txt`: the run logs named the computers and one home
+  directory. Those names were replaced (`studio-1`, `studio-2`, `the laptop`, `~/idea609/`), and the two
+  log folders are now `studio_1` (Qwen2.5-3B and Llama-3.2-3B) and `studio_2` (Phi-3.5-mini). Nothing
+  else in the logs was changed; releases `v1.1.0` and `v1.1.1` hold them as recorded.
+- `verify_results.py`, last part: the counts that the appendices quote and no table holds (the
+  held-out test weighted to the stream's mix for all seven inputs, the rise in false alarms by
+  group and by maker, the calibrated map at the alerts, the variants with the drive model as a
+  feature and a threshold per model, the days from alert to failure of the sampled true alerts,
+  and the two post hoc readings above).
 - `verify_results.py` also prints the main run of the larger models, the held-out test by model and
   as a whole (6,300 conversations, the scripted baseline on 1,050 inputs), the number of submitted
   conversations replayed through the tool layer, the read-call recount above, and the median time of

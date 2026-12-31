@@ -1,0 +1,7 @@
+model,conversations,median_seconds_first_reply,median_seconds_conversation,mean_prompt_tokens_per_conversation,mean_completion_tokens_per_conversation
+qwen2.5-3b,1050,1.25,1.28,951,90
+llama3.2-3b,1050,1.14,1.52,1547,111
+phi3.5-mini,1050,4.39,4.42,1460,277
+qwen2.5-32b,1050,1.94,2.41,2233,157
+llama3.3-70b,1050,1.15,2.13,2916,89
+claude-opus-5-6,1050,6.17,8.28,3935,795
