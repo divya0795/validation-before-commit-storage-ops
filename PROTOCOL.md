@@ -64,7 +64,7 @@ the folder that holds `venv/`, `data/features/`, `data/scores/` and `companion/`
 | b1 | `PY r1_pools.py --features F` | 5 s | `pool_neg0.parquet` to `pool_neg4.parquet`: five independent 2% negative samples (seeds 609 to 613); sample 0 is checked row for row against `pool.parquet` |
 | b2 | `PY r1_splits.py --features F --work W --out ../results` | 28 min | `exp1_r1_split_designs_runs.csv`, `_summary.csv`: four designs (random, grouped, chronological, chronological on held-out drives), as designed and with the training part cut to one size, 5 samples x 5 seeds, four models |
 | b3 | `PY r1_fleet.py --features F --out ../results` | 2 min | `exp1_r1_fleet.json` and, next to the features, `scores_r1/`: the score of every drive on every Monday from 2025-01-06 (30.0 million rows), not only the top 2% |
-| b4 | `PY r1_deploy_var.py --features F --out ../results` | 25 min | `exp1_r1_deployment_runs.csv`, `exp1_r1_deployment_spread.json`: the 2025 full-fleet alert figures for 5 samples x 5 seeds |
+| b4 | `PY r1_deploy_var.py --features F --work W --out ../results` | 25 min | `exp1_r1_deployment_runs.csv`, `exp1_r1_deployment_spread.json`: the 2025 full-fleet alert figures for 5 samples x 5 seeds |
 | c1 | `PY r1_model_feature.py --features F --out ../results` | 1 min | `exp1_r1_model_feature.json`: drive model as a feature, thresholds per drive model |
 | c2 | `PY r1_calibration.py --features F --out ../results` | 10 s | `exp1_r1_calibration.json` (with the isotonic map), `exp1_r1_reliability.csv` |
 | c3 | `PY r1_drift.py --features F --out ../results` | 5 s | `exp1_r1_drift.json`, `exp1_r1_drift_cells.csv` |
@@ -188,5 +188,9 @@ decoding and 220-token limit as the main run:
 
 ## Figures and the check
 
-    python3 make_figs.py results ../body.tex
+    python3 make_figs.py results
     python3 verify_results.py
+
+The first prints the two data figures. The article's source file `body.tex` is not part of this archive;
+given its path as a second argument, `make_figs.py` writes the figures into it, and
+`python3 exp2/r1_tables.py results <body.tex> --check` compares the generated table rows with it.

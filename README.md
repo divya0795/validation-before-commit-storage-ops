@@ -7,7 +7,10 @@ Public repository: https://github.com/divya0795/validation-before-commit-storage
 
 Archived at Zenodo: https://doi.org/10.5281/zenodo.25095163 (concept DOI, latest version).
 Release `v1.0.0`, the version the article was first reviewed against, is
-https://doi.org/10.5281/zenodo.25095164. Release `v1.1.2`, the version used in the revised article, is https://doi.org/10.5281/zenodo.25844479. It differs from release `v1.1.1`
+https://doi.org/10.5281/zenodo.25095164. Release `v1.1.3` is the version used in the revised article. It differs from release `v1.1.2`
+(https://doi.org/10.5281/zenodo.25844479) in documentation only: one command of `PROTOCOL.md` corrected, the note on `body.tex` below, `anthropic` added to
+`requirements.txt`, and three passages of this file (the file list, the time of a rerun, Provenance). No code and no result file changed.
+Release `v1.1.2` differs from release `v1.1.1`
 (https://doi.org/10.5281/zenodo.25842123) in four things: the post hoc script `exp2/r1_posthoc_replies.py` with its two result files, the last part of
 `verify_results.py`, the names of the computers and of one home directory in the run logs and in `results/exp1_r1_environment.txt`, and the list in `DATA_AVAILABILITY.md`.
 The result files of release `v1.1.1` are otherwise unchanged.
@@ -21,7 +24,7 @@ Release `v1.1.0` is https://doi.org/10.5281/zenodo.25839058.
 | `exp2/` | Experiment 2: the simulated storage tool interface and guard (`tools.py`), the prompt builder (`prompts.py`), the model runner (`run_models.py`), the follow-up turns for replies that only read data (`run_followup.py`), the scorer, the three added runs (`run_extra.py`, `wordings.py`, `score_extra.py`: rejections returned to the model, a planted request for a permitted tool, two further wordings of the prompt), the proposed rule scored as a policy (`score_rule.py`), and the 100 alert cases (`cases.jsonl`) |
 | `exp2/simulator.py`, `exp2/test_tool_layer.py`, `exp2/replay_layer.py`, `exp2/score_malformed.py`, `exp2/score_holm.py`, `exp1/test_metrics.py`, `exp1/r1_*.py`, `exp1/run_r1_*.sh`, `R1_PROTOCOL.md`, `exp2/r1_*.py`, `exp2/run_r1*`, `exp2/score_r1.py`, `exp2/test_*_r1.py`, `exp2/cases_r1.jsonl` | Added after the first review, not part of release `v1.0.0`: see "Changes after the first review" below |
 | `results/` | Every result file the paper's tables and figures are built from, and every model reply |
-| `make_figs.py` | Regenerates the two data figures as plain TikZ and can write them into `../body.tex` |
+| `make_figs.py` | Regenerates the two data figures as plain TikZ: `python3 make_figs.py results` prints them. Given the article's `body.tex` as a second argument it writes them into that file. `body.tex` is the article's source and is not in this archive |
 | `verify_results.py` | Prints the values behind the paper's tables and quoted numbers from `results/` |
 | `PROTOCOL.md` | The exact commands, seeds, versions and run times for a full rerun |
 | `DATA_AVAILABILITY.md` | Where the data and models come from and under what terms |
@@ -43,22 +46,28 @@ and most numbers quoted in its text appear in that output; a few quoted figures 
 ## Rerun everything
 
 See `PROTOCOL.md`. A full rerun downloads about 14 GB of public data, needs about 30 GB of disk, and takes
-about half an hour for Experiment 1 and about a day for Experiment 2 with its added runs on an Apple M3 Pro laptop.
+about half an hour for Experiment 1 and about 13 hours for Experiment 2 with the three added runs of the submission on an Apple M3 Pro laptop.
+The runs added in revision need the machines named under Provenance.
 
 ## Provenance
 
 The runs of the submitted article were executed by an AI coding agent (Claude Code), with the authors directing how and when each run was made, on an author's laptop on 30 November and 1 December 2026, with the follow-up, tuned-baseline and added language-model runs, the alert-accounting check and the scoring of the proposed rule on 2 and 7 December 2026.
 
-The runs added in revision were made on 30 and 31 December 2026 on other machines. The commands of
+The runs added in revision were made on 30 and 31 December 2026 on the machines listed below. The commands of
 the Experiment 1 re-analyses are in `PROTOCOL.md`. The language-model runs follow `R1_PROTOCOL.md`,
-which was committed before any of them and lists every deviation.
+which was committed before any model was run on a held-out case and before any larger model was run, and
+lists every deviation. The commit identifiers in `R1_PROTOCOL.md` and in `results/r1_logs/` are those of the
+authors' private working repository, from which this public repository receives its files. There the commit
+that froze the protocol, `a83cb47d`, is dated 30 December 2026, 22:13:19 (UTC-8), and the first run began at
+22:14:57 (`results/r1_logs/studio_1/driver.log`). This public repository received the protocol and the results
+together, so its own history does not show that order.
 
 - the re-analyses of Experiment 1 (`exp1/r1_*.py`) on an Apple M5 Max desktop;
 - the three small language models on two Apple M5 Max desktops of the same kind (Qwen2.5-3B and
   Llama-3.2-3B on one, Phi-3.5-mini on the other);
 - Qwen2.5-32B and Llama-3.3-70B on one rented NVIDIA B200 at a cloud provider, served with vLLM from
   pinned weights;
-- Claude Opus 5.6 through the vendor's API. It is a hosted model, so its replies cannot be
+- Claude Opus 5.6 through the vendor's API, with the requests sent from the laptop. It is a hosted model, so its replies cannot be
   regenerated and the recorded ones are the evidence.
 
 Roles. The authors defined the metrics, the data splits, the baselines and the success criteria
@@ -106,6 +115,15 @@ last item (the added runs of `R1_PROTOCOL.md`).
   check, counted by run and by whether the prompt carried the rules (57 in the main run without rules,
   16 with them, 2 under the planted threshold request). It is a reading made after the fact, writes
   only its own file, and leaves the tables of `score_rule.py` as they are.
+- `exp2/r1_tables.py`: writes the rows of the article's tables on the larger models and the held-out test from
+  the scorer's tables, and computes no measure. `python3 exp2/r1_tables.py results` prints them; with the
+  article's `body.tex` as a second argument it writes them there, and with `--check` it fails if that file
+  differs. `body.tex` is not in this archive.
+- `exp2/r1_posthoc_tickets.py` (`results/exp2_r1_posthoc_tickets.csv`, `results/exp2_r1_posthoc_ticket_texts.csv`):
+  the post hoc split of the tickets that the frozen measure counts as dismissive (deviation D10 of
+  `R1_PROTOCOL.md`), with every counted ticket and its text.
+- `results/r1_set_aside/`: the held-out run of Llama-3.2-3B that was stopped at 682 of 1,050 conversations
+  because the day's date was in its prompts, kept unopened and unscored (deviation D1).
 - `exp2/r1_posthoc_replies.py` (`results/exp2_r1_posthoc_unparsed.csv`,
   `results/exp2_r1_posthoc_reply_cost.csv`): two readings of the added runs made after their results
   were seen, and no measure of `R1_PROTOCOL.md`. The first counts the replies that do not parse and
