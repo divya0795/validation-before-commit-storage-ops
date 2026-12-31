@@ -32,4 +32,6 @@ https://doi.org/10.5281/zenodo.25095163
 
 Version `v1.0.0`, the version the article was first reviewed against: https://doi.org/10.5281/zenodo.25095164
 
-Version `v1.1.0`, the version used in the revised article: https://doi.org/10.5281/zenodo.25839058
+Version `v1.1.0`: https://doi.org/10.5281/zenodo.25839058
+
+Version `v1.1.1` is the version used in the revised article. It differs from `v1.1.0` only in the Provenance section of `README.md` and in the version metadata.

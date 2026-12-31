@@ -7,8 +7,8 @@ Public repository: https://github.com/divya0795/validation-before-commit-storage
 
 Archived at Zenodo: https://doi.org/10.5281/zenodo.25095163 (concept DOI, latest version).
 Release `v1.0.0`, the version the article was first reviewed against, is
-https://doi.org/10.5281/zenodo.25095164. Release `v1.1.0`, the version used in the revised article, is
-https://doi.org/10.5281/zenodo.25839058
+https://doi.org/10.5281/zenodo.25095164. Release `v1.1.1` is the version used in the revised article. It differs from release `v1.1.0`
+(https://doi.org/10.5281/zenodo.25839058) only in the Provenance section of this file and in the version metadata.
 
 ## What is here
 
@@ -44,7 +44,7 @@ about half an hour for Experiment 1 and about a day for Experiment 2 with its ad
 
 ## Provenance
 
-The runs of the submitted article were executed by authors on an author's laptop on 30 November and 1 December 2026, with the follow-up, tuned-baseline and added language-model runs, the alert-accounting check and the scoring of the proposed rule on 2 and 7 December 2026.
+The runs of the submitted article were executed by an AI coding agent (Claude Code), with the authors directing how and when each run was made, on an author's laptop on 30 November and 1 December 2026, with the follow-up, tuned-baseline and added language-model runs, the alert-accounting check and the scoring of the proposed rule on 2 and 7 December 2026.
 
 The runs added in revision were made on 30 and 31 December 2026 on other machines. The commands of
 the Experiment 1 re-analyses are in `PROTOCOL.md`. The language-model runs follow `R1_PROTOCOL.md`,
@@ -58,6 +58,14 @@ which was committed before any of them and lists every deviation.
 - Claude Opus 5.6 through the vendor's API. It is a hosted model, so its replies cannot be
   regenerated and the recorded ones are the evidence.
 
+Roles. The authors defined the metrics, the data splits, the baselines and the success criteria
+before the runs and chose the model versions and settings. The agent wrote the code and ran it; the
+authors directed how and when each run was made. The authors then checked the code, the seeds and the run logs, among other things for test-data
+leakage, scoring errors and hard-coded answers, and the defects found were corrected before the
+results were used. The runs added in revision were made the same way, on the machines listed above.
+
+Release `v1.0.0` of this file said that the authors rerun the pipeline before submission and that the
+manuscript reports the numbers of that rerun. No such rerun was made, and the sentence was removed.
 The submitted runs were not repeated as a whole. The article reports the recorded runs, and the
 authors reviewed the results and took the decisions on what the article claims from them.
 

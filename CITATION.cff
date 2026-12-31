@@ -4,9 +4,9 @@ title: "Companion archive for: Validation Before Commit in Storage Operations: W
 type: software
 license: MIT
 repository-code: "https://github.com/divya0795/validation-before-commit-storage-ops"
-version: "1.1.0"
+version: "1.1.1"
 date-released: "2026-12-31"
-doi: "10.5281/zenodo.25839058"
+doi: "10.5281/zenodo.25095163"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25095163"
@@ -16,7 +16,7 @@ identifiers:
     description: "Version v1.0.0, the version the article was first reviewed against"
   - type: doi
     value: "10.5281/zenodo.25839058"
-    description: "Version v1.1.0, the version used in the revised article"
+    description: "Version v1.1.0"
 authors:
   - family-names: Chukkapalli
     given-names: Divya
