@@ -44,4 +44,4 @@ Version `v1.1.0`: https://doi.org/10.5281/zenodo.25839058
 
 Version `v1.1.1`: https://doi.org/10.5281/zenodo.25842123
 
-Version `v1.1.2` is the version used in the revised article. It adds to `v1.1.1` the post hoc script `exp2/r1_posthoc_replies.py` with its two result files and the last part of `verify_results.py`, and it replaces the names of the computers in the run logs.
+Version `v1.1.2`, the version used in the revised article: https://doi.org/10.5281/zenodo.25844479. It adds to `v1.1.1` the post hoc script `exp2/r1_posthoc_replies.py` with its two result files and the last part of `verify_results.py`, and it replaces the names of the computers in the run logs.

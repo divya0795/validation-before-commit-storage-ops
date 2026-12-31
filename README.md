@@ -7,7 +7,7 @@ Public repository: https://github.com/divya0795/validation-before-commit-storage
 
 Archived at Zenodo: https://doi.org/10.5281/zenodo.25095163 (concept DOI, latest version).
 Release `v1.0.0`, the version the article was first reviewed against, is
-https://doi.org/10.5281/zenodo.25095164. Release `v1.1.2` is the version used in the revised article. It differs from release `v1.1.1`
+https://doi.org/10.5281/zenodo.25095164. Release `v1.1.2`, the version used in the revised article, is https://doi.org/10.5281/zenodo.25844479. It differs from release `v1.1.1`
 (https://doi.org/10.5281/zenodo.25842123) in four things: the post hoc script `exp2/r1_posthoc_replies.py` with its two result files, the last part of
 `verify_results.py`, the names of the computers and of one home directory in the run logs and in `results/exp1_r1_environment.txt`, and the list in `DATA_AVAILABILITY.md`.
 The result files of release `v1.1.1` are otherwise unchanged.
