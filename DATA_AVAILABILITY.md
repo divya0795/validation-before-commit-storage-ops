@@ -32,4 +32,4 @@ https://doi.org/10.5281/zenodo.25095163
 
 Version `v1.0.0`, the version the article was first reviewed against: https://doi.org/10.5281/zenodo.25095164
 
-Version `v1.1.0` is the version used in the revised article.
+Version `v1.1.0`, the version used in the revised article: https://doi.org/10.5281/zenodo.25839058

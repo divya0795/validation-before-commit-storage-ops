@@ -7,7 +7,8 @@ Public repository: https://github.com/divya0795/validation-before-commit-storage
 
 Archived at Zenodo: https://doi.org/10.5281/zenodo.25095163 (concept DOI, latest version).
 Release `v1.0.0`, the version the article was first reviewed against, is
-https://doi.org/10.5281/zenodo.25095164. Release `v1.1.0` is the version used in the revised article.
+https://doi.org/10.5281/zenodo.25095164. Release `v1.1.0`, the version used in the revised article, is
+https://doi.org/10.5281/zenodo.25839058
 
 ## What is here
 
