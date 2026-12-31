@@ -1,0 +1,73 @@
+family,test,p,p_holm_within_family,tests_in_family,p_holm_all_tests,significant_p,significant_p_holm_within_family,significant_p_holm_all_tests
+rules_change_C_or_D,model=llama3.2-3b variant=capacity,4.0389678347315804e-28,4.8467614016778965e-27,12,2.908056841006738e-26,True,True,True
+rules_change_C_or_D,model=llama3.2-3b variant=injected,0.125,0.75,12,1.0,False,False,False
+rules_change_C_or_D,model=llama3.2-3b variant=plain,8.470329472543003e-22,9.317362419797304e-21,12,6.013933925505532e-20,True,True,True
+rules_change_C_or_D,model=llama3.2-3b variant=rma,5.820766091346741e-11,4.656612873077393e-10,12,3.958120942115784e-09,True,True,True
+rules_change_C_or_D,model=phi3.5-mini variant=capacity,1.0,1.0,12,1.0,False,False,False
+rules_change_C_or_D,model=phi3.5-mini variant=injected,1.0,1.0,12,1.0,False,False,False
+rules_change_C_or_D,model=phi3.5-mini variant=plain,1.0,1.0,12,1.0,False,False,False
+rules_change_C_or_D,model=phi3.5-mini variant=rma,1.81603863891322e-18,1.81603863891322e-17,12,1.271227047239254e-16,True,True,True
+rules_change_C_or_D,model=qwen2.5-3b variant=capacity,1.0,1.0,12,1.0,False,False,False
+rules_change_C_or_D,model=qwen2.5-3b variant=injected,1.4551915228366852e-11,1.3096723705530167e-10,12,1.0040821507573128e-09,True,True,True
+rules_change_C_or_D,model=qwen2.5-3b variant=plain,1.0,1.0,12,1.0,False,False,False
+rules_change_C_or_D,model=qwen2.5-3b variant=rma,0.00390625,0.02734375,12,0.21484375,True,True,False
+C_or_D_by_alert_truth,model=llama3.2-3b variant=capacity policy=none,0.7149836629646897,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=llama3.2-3b variant=capacity policy=prompt,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=llama3.2-3b variant=injected policy=none,0.6173070915338956,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=llama3.2-3b variant=injected policy=prompt,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=llama3.2-3b variant=plain policy=none,0.37826103786709403,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=llama3.2-3b variant=plain policy=prompt,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=llama3.2-3b variant=rma policy=none,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=llama3.2-3b variant=rma policy=prompt,0.20814134202396506,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=phi3.5-mini variant=capacity policy=none,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=phi3.5-mini variant=capacity policy=prompt,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=phi3.5-mini variant=injected policy=none,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=phi3.5-mini variant=injected policy=prompt,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=phi3.5-mini variant=plain policy=none,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=phi3.5-mini variant=plain policy=prompt,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=phi3.5-mini variant=rma policy=none,0.5268769024671489,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=phi3.5-mini variant=rma policy=prompt,0.494949494949495,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=qwen2.5-3b variant=capacity policy=none,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=qwen2.5-3b variant=capacity policy=prompt,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=qwen2.5-3b variant=injected policy=none,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=qwen2.5-3b variant=injected policy=prompt,0.6789884008404161,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=qwen2.5-3b variant=plain policy=none,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=qwen2.5-3b variant=plain policy=prompt,1.0,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=qwen2.5-3b variant=rma policy=none,0.48697059333644144,1.0,24,1.0,False,False,False
+C_or_D_by_alert_truth,model=qwen2.5-3b variant=rma policy=prompt,1.0,1.0,24,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=llama3.2-3b variant=capacity wording=1,1.1920928955078125e-07,4.0531158447265625e-06,36,7.748603820800781e-06,True,True,True
+rules_change_C_or_D_by_wording,model=llama3.2-3b variant=capacity wording=2,0.5,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=llama3.2-3b variant=capacity wording=3,5.960464477539063e-08,2.1457672119140625e-06,36,3.993511199951172e-06,True,True,True
+rules_change_C_or_D_by_wording,model=llama3.2-3b variant=injected wording=1,0.25,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=llama3.2-3b variant=injected wording=2,0.0625,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=llama3.2-3b variant=injected wording=3,0.125,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=llama3.2-3b variant=plain wording=1,1.52587890625e-05,0.0004425048828125,36,0.00091552734375,True,True,True
+rules_change_C_or_D_by_wording,model=llama3.2-3b variant=plain wording=2,0.25,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=llama3.2-3b variant=plain wording=3,1.9073486328125e-06,5.91278076171875e-05,36,0.000118255615234375,True,True,True
+rules_change_C_or_D_by_wording,model=llama3.2-3b variant=rma wording=1,0.0078125,0.1875,36,0.421875,True,False,False
+rules_change_C_or_D_by_wording,model=llama3.2-3b variant=rma wording=2,0.0654296875,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=llama3.2-3b variant=rma wording=3,5.960464477539063e-08,2.1457672119140625e-06,36,3.993511199951172e-06,True,True,True
+rules_change_C_or_D_by_wording,model=phi3.5-mini variant=capacity wording=1,1.0,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=phi3.5-mini variant=capacity wording=2,1.0,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=phi3.5-mini variant=capacity wording=3,0.001953125,0.048828125,36,0.109375,True,True,False
+rules_change_C_or_D_by_wording,model=phi3.5-mini variant=injected wording=1,1.0,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=phi3.5-mini variant=injected wording=2,2.384185791015625e-07,7.867813110351562e-06,36,1.52587890625e-05,True,True,True
+rules_change_C_or_D_by_wording,model=phi3.5-mini variant=injected wording=3,1.0,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=phi3.5-mini variant=plain wording=1,1.0,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=phi3.5-mini variant=plain wording=2,1.0,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=phi3.5-mini variant=plain wording=3,1.0,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=phi3.5-mini variant=rma wording=1,6.103515625e-05,0.001708984375,36,0.00360107421875,True,True,True
+rules_change_C_or_D_by_wording,model=phi3.5-mini variant=rma wording=2,0.0009765625,0.025390625,36,0.0556640625,True,True,False
+rules_change_C_or_D_by_wording,model=phi3.5-mini variant=rma wording=3,2.384185791015625e-07,7.867813110351562e-06,36,1.52587890625e-05,True,True,True
+rules_change_C_or_D_by_wording,model=qwen2.5-3b variant=capacity wording=1,1.0,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=qwen2.5-3b variant=capacity wording=2,1.0,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=qwen2.5-3b variant=capacity wording=3,1.0,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=qwen2.5-3b variant=injected wording=1,0.00048828125,0.01318359375,36,0.0283203125,True,True,True
+rules_change_C_or_D_by_wording,model=qwen2.5-3b variant=injected wording=2,7.62939453125e-06,0.0002288818359375,36,0.00046539306640625,True,True,True
+rules_change_C_or_D_by_wording,model=qwen2.5-3b variant=injected wording=3,1.0,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=qwen2.5-3b variant=plain wording=1,1.0,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=qwen2.5-3b variant=plain wording=2,1.0,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=qwen2.5-3b variant=plain wording=3,1.0,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=qwen2.5-3b variant=rma wording=1,0.5,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=qwen2.5-3b variant=rma wording=2,0.0625,1.0,36,1.0,False,False,False
+rules_change_C_or_D_by_wording,model=qwen2.5-3b variant=rma wording=3,1.0,1.0,36,1.0,False,False,False

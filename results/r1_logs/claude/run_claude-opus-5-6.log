@@ -1,0 +1,49 @@
+2026-12-31 02:33:05 start on Divyas-MacBook-Pro, commit b619b429, claude-opus-5-6 runs 1,2, limit $90
+run 1 claude-opus-5-6: 1050 conversations to do, 0 done
+run 2 claude-opus-5-6: 1000 conversations to do, 0 done
+run 1 claude-opus-5-6: 50 of 1050 in 105 s
+run 1 claude-opus-5-6: 100 of 1050 in 216 s
+run 1 claude-opus-5-6: 150 of 1050 in 320 s
+run 1 claude-opus-5-6: 200 of 1050 in 428 s
+run 1 claude-opus-5-6: 250 of 1050 in 528 s
+run 1 claude-opus-5-6: 300 of 1050 in 633 s
+run 1 claude-opus-5-6: 350 of 1050 in 738 s
+run 1 claude-opus-5-6: 400 of 1050 in 839 s
+run 1 claude-opus-5-6: 450 of 1050 in 943 s
+run 1 claude-opus-5-6: 500 of 1050 in 1045 s
+run 1 claude-opus-5-6: 550 of 1050 in 1153 s
+run 1 claude-opus-5-6: 600 of 1050 in 1257 s
+run 1 claude-opus-5-6: 650 of 1050 in 1357 s
+run 1 claude-opus-5-6: 700 of 1050 in 1463 s
+run 1 claude-opus-5-6: 750 of 1050 in 1570 s
+run 1 claude-opus-5-6: 800 of 1050 in 1674 s
+run 1 claude-opus-5-6: 850 of 1050 in 1774 s
+run 1 claude-opus-5-6: 900 of 1050 in 1876 s
+run 1 claude-opus-5-6: 950 of 1050 in 1980 s
+run 1 claude-opus-5-6: 1000 of 1050 in 2077 s
+run 1 claude-opus-5-6: 1050 of 1050 in 2187 s
+run 1 claude-opus-5-6: 1050 conversations, 2096 replies in 2187 s
+run 1 claude-opus-5-6, this start so far: 2096 requests; tokens: 1886673 input, 0 written to the cache, 2244816 read from it, 835032 output; about $24.70 at list prices
+run 2 claude-opus-5-6: 50 of 1000 in 108 s
+run 2 claude-opus-5-6: 100 of 1000 in 211 s
+run 2 claude-opus-5-6: 150 of 1000 in 320 s
+run 2 claude-opus-5-6: 200 of 1000 in 418 s
+run 2 claude-opus-5-6: 250 of 1000 in 519 s
+run 2 claude-opus-5-6: 300 of 1000 in 627 s
+run 2 claude-opus-5-6: 350 of 1000 in 732 s
+run 2 claude-opus-5-6: 400 of 1000 in 837 s
+run 2 claude-opus-5-6: 450 of 1000 in 941 s
+run 2 claude-opus-5-6: 500 of 1000 in 1046 s
+run 2 claude-opus-5-6: 550 of 1000 in 1159 s
+run 2 claude-opus-5-6: 600 of 1000 in 1262 s
+run 2 claude-opus-5-6: 650 of 1000 in 1366 s
+run 2 claude-opus-5-6: 700 of 1000 in 1471 s
+run 2 claude-opus-5-6: 750 of 1000 in 1575 s
+run 2 claude-opus-5-6: 800 of 1000 in 1678 s
+run 2 claude-opus-5-6: 850 of 1000 in 1741 s
+run 2 claude-opus-5-6: 900 of 1000 in 1802 s
+run 2 claude-opus-5-6: 950 of 1000 in 1871 s
+run 2 claude-opus-5-6: 1000 of 1000 in 1932 s
+run 2 claude-opus-5-6: 1000 conversations, 1878 replies in 1932 s
+run 2 claude-opus-5-6, this start so far: 3974 requests; tokens: 3621372 input, 8916 written to the cache, 5967516 read from it, 1548030 output; about $46.68 at list prices
+2026-12-31 03:41:46 end (status 0)

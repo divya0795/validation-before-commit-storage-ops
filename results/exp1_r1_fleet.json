@@ -1,0 +1,127 @@
+{
+ "seed": 0,
+ "omp_threads": "12",
+ "models": {
+  "hgb": {
+   "threshold": 0.92160790009481,
+   "val_precision": 0.26283680732079306,
+   "val_recall": 0.19305451829723674,
+   "val_f1": 0.22260495156081805,
+   "train_seconds": 1.8
+  },
+  "rf": {
+   "threshold": 0.8106527755313576,
+   "val_precision": 0.16201117318435754,
+   "val_recall": 0.32486930545182974,
+   "val_f1": 0.21620278330019882,
+   "train_seconds": 8.0
+  },
+  "lr": {
+   "threshold": 0.9867352247238159,
+   "val_precision": 0.24463937621832357,
+   "val_recall": 0.18745332337565349,
+   "val_f1": 0.21226215644820298,
+   "train_seconds": 0.8
+  },
+  "lr64": {
+   "threshold": 0.986880995629023,
+   "val_precision": 0.24427108727450025,
+   "val_recall": 0.18707991038088126,
+   "val_f1": 0.21188411926411505,
+   "train_seconds": 0.7
+  },
+  "hgb_model": {
+   "threshold": 0.9165741251155072,
+   "val_precision": 0.23728813559322035,
+   "val_recall": 0.20911127707244212,
+   "val_f1": 0.222310440651052,
+   "train_seconds": 2.0
+  }
+ },
+ "drive_models_with_a_training_row": [
+  "HGST HDS5C4040ALE630",
+  "HGST HDS724040ALE640",
+  "HGST HMS5C4040ALE640",
+  "HGST HMS5C4040BLE640",
+  "HGST HMS5C4040BLE641",
+  "HGST HUH721010ALE600",
+  "HGST HUH721212ALE600",
+  "HGST HUH721212ALE604",
+  "HGST HUH721212ALN604",
+  "HGST HUH728080ALE600",
+  "HGST HUH728080ALE604",
+  "HGST HUS726040ALE610",
+  "HGST HUS728T8TALE6L4",
+  "Hitachi HDS5C4040ALE630",
+  "ST10000NM001G",
+  "ST10000NM0086",
+  "ST12000NM0007",
+  "ST12000NM0008",
+  "ST12000NM000J",
+  "ST12000NM001G",
+  "ST12000NM003G",
+  "ST12000NM0117",
+  "ST14000NM000J",
+  "ST14000NM0018",
+  "ST14000NM001G",
+  "ST14000NM0138",
+  "ST16000NM000J",
+  "ST16000NM001G",
+  "ST16000NM002J",
+  "ST16000NM005G",
+  "ST18000NM000J",
+  "ST4000DM000",
+  "ST4000DM004",
+  "ST4000DM005",
+  "ST6000DM001",
+  "ST6000DX000",
+  "ST8000DM002",
+  "ST8000DM005",
+  "ST8000NM000A",
+  "ST8000NM0055",
+  "TOSHIBA HDWE160",
+  "TOSHIBA HDWF180",
+  "TOSHIBA MD04ABA400V",
+  "TOSHIBA MG07ACA14TA",
+  "TOSHIBA MG07ACA14TEY",
+  "TOSHIBA MG08ACA16TA",
+  "TOSHIBA MG08ACA16TE",
+  "TOSHIBA MG08ACA16TEY",
+  "TOSHIBA MG10ACA20TE",
+  "WDC WD60EFRX",
+  "WDC WUH721414ALE6L4",
+  "WDC WUH721816ALE6L0",
+  "WDC WUH721816ALE6L4",
+  "WDC WUH722222ALE6L4",
+  "WUH721816ALE6L4"
+ ],
+ "comparison_with_submitted_run": {
+  "hgb": {
+   "threshold_submitted": 0.92160790009481,
+   "threshold_now": 0.92160790009481,
+   "difference": 0.0,
+   "kept_rows_submitted": 600202,
+   "rows_found": 600202,
+   "rows_with_identical_score": 600202,
+   "largest_difference": 0.0
+  },
+  "rf": {
+   "threshold_submitted": 0.8106527755313576,
+   "threshold_now": 0.8106527755313576,
+   "difference": 0.0,
+   "kept_rows_submitted": 329282,
+   "rows_found": 329282,
+   "rows_with_identical_score": 329282,
+   "largest_difference": 0.0
+  },
+  "lr": {
+   "threshold_submitted": 0.9864142537117004,
+   "threshold_now": 0.9867352247238159,
+   "difference": 0.0003209710121154785,
+   "kept_rows_submitted": 329276,
+   "rows_found": 329276,
+   "rows_with_identical_score": 1058,
+   "largest_difference": 0.07226940989494324
+  }
+ }
+}

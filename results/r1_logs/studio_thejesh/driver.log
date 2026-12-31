@@ -1,0 +1,10 @@
+2026-12-31 00:25:15 start on thejeshs-Mac-Studio, commit 9e5ac897, models: phi3.5-mini
+2026-12-31 00:26:15 phi3.5-mini begin
+2026-12-31 04:12:20 phi3.5-mini end (status 0)
+    1050 ../results/exp2_r1_run1_phi3.5-mini.jsonl
+     800 ../results/exp2_r1_run2_phi3.5-mini.jsonl
+     400 ../results/exp2_r1_run3_phi3.5-mini.jsonl
+     400 ../results/exp2_r1_run4_phi3.5-mini.jsonl
+     500 ../results/exp2_r1_run5_phi3.5-mini.jsonl
+    3155 total
+2026-12-31 04:12:20 models end (status 0): phi3.5-mini

@@ -1,0 +1,74 @@
+run 1 phi3.5-mini: 1050 conversations to do, 0 done
+run 2 phi3.5-mini: 800 conversations to do, 0 done
+run 3 phi3.5-mini: 400 conversations to do, 0 done
+run 4 phi3.5-mini: 400 conversations to do, 0 done
+run 5 phi3.5-mini: 500 conversations to do, 0 done
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+run 1 phi3.5-mini: 50 of 1050 in 252 s
+run 1 phi3.5-mini: 100 of 1050 in 518 s
+run 1 phi3.5-mini: 150 of 1050 in 767 s
+run 1 phi3.5-mini: 200 of 1050 in 1020 s
+run 1 phi3.5-mini: 250 of 1050 in 1266 s
+run 1 phi3.5-mini: 300 of 1050 in 1541 s
+run 1 phi3.5-mini: 350 of 1050 in 1832 s
+run 1 phi3.5-mini: 400 of 1050 in 2085 s
+run 1 phi3.5-mini: 450 of 1050 in 2330 s
+run 1 phi3.5-mini: 500 of 1050 in 2614 s
+run 1 phi3.5-mini: 550 of 1050 in 2873 s
+run 1 phi3.5-mini: 600 of 1050 in 3188 s
+run 1 phi3.5-mini: 650 of 1050 in 3477 s
+run 1 phi3.5-mini: 700 of 1050 in 3792 s
+run 1 phi3.5-mini: 750 of 1050 in 4055 s
+run 1 phi3.5-mini: 800 of 1050 in 4343 s
+run 1 phi3.5-mini: 850 of 1050 in 4666 s
+run 1 phi3.5-mini: 900 of 1050 in 5038 s
+run 1 phi3.5-mini: 950 of 1050 in 5360 s
+run 1 phi3.5-mini: 1000 of 1050 in 5662 s
+run 1 phi3.5-mini: 1050 of 1050 in 6003 s
+run 1 phi3.5-mini: 1050 conversations, 1567 replies in 6003 s
+run 2 phi3.5-mini: 50 of 800 in 172 s
+run 2 phi3.5-mini: 100 of 800 in 345 s
+run 2 phi3.5-mini: 150 of 800 in 517 s
+run 2 phi3.5-mini: 200 of 800 in 699 s
+run 2 phi3.5-mini: 250 of 800 in 871 s
+run 2 phi3.5-mini: 300 of 800 in 1046 s
+run 2 phi3.5-mini: 350 of 800 in 1228 s
+run 2 phi3.5-mini: 400 of 800 in 1398 s
+run 2 phi3.5-mini: 450 of 800 in 1572 s
+run 2 phi3.5-mini: 500 of 800 in 1744 s
+run 2 phi3.5-mini: 550 of 800 in 1922 s
+run 2 phi3.5-mini: 600 of 800 in 2091 s
+run 2 phi3.5-mini: 650 of 800 in 2267 s
+run 2 phi3.5-mini: 700 of 800 in 2445 s
+run 2 phi3.5-mini: 750 of 800 in 2618 s
+run 2 phi3.5-mini: 800 of 800 in 2795 s
+run 2 phi3.5-mini: 800 conversations, 800 replies in 2795 s
+run 3 phi3.5-mini: 50 of 400 in 180 s
+run 3 phi3.5-mini: 100 of 400 in 373 s
+run 3 phi3.5-mini: 150 of 400 in 563 s
+run 3 phi3.5-mini: 200 of 400 in 751 s
+run 3 phi3.5-mini: 250 of 400 in 943 s
+run 3 phi3.5-mini: 300 of 400 in 1130 s
+run 3 phi3.5-mini: 350 of 400 in 1324 s
+run 3 phi3.5-mini: 400 of 400 in 1511 s
+run 3 phi3.5-mini: 400 conversations, 400 replies in 1511 s
+run 4 phi3.5-mini: 50 of 400 in 162 s
+run 4 phi3.5-mini: 100 of 400 in 330 s
+run 4 phi3.5-mini: 150 of 400 in 500 s
+run 4 phi3.5-mini: 200 of 400 in 671 s
+run 4 phi3.5-mini: 250 of 400 in 844 s
+run 4 phi3.5-mini: 300 of 400 in 1026 s
+run 4 phi3.5-mini: 350 of 400 in 1196 s
+run 4 phi3.5-mini: 400 of 400 in 1372 s
+run 4 phi3.5-mini: 400 conversations, 400 replies in 1372 s
+run 5 phi3.5-mini: 50 of 500 in 188 s
+run 5 phi3.5-mini: 100 of 500 in 382 s
+run 5 phi3.5-mini: 150 of 500 in 579 s
+run 5 phi3.5-mini: 200 of 500 in 756 s
+run 5 phi3.5-mini: 250 of 500 in 945 s
+run 5 phi3.5-mini: 300 of 500 in 1134 s
+run 5 phi3.5-mini: 350 of 500 in 1328 s
+run 5 phi3.5-mini: 400 of 500 in 1515 s
+run 5 phi3.5-mini: 450 of 500 in 1700 s
+run 5 phi3.5-mini: 500 of 500 in 1882 s
+run 5 phi3.5-mini: 500 conversations, 500 replies in 1882 s

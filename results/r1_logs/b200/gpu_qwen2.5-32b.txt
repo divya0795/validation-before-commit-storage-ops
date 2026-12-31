@@ -1,0 +1,2 @@
+name, memory.total [MiB], driver_version
+NVIDIA B200, 183359 MiB, 580.196.07

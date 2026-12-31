@@ -32,21 +32,30 @@ def axis(w, h, xticks, yticks, xlabel, ylabel, xmap, ymap):
 
 
 def pr_figure(res):
+    """The complete precision-recall curve of the 2025 test year, at alert level, from
+    exp1_r1_pr_curve_full.csv: 41 thresholds per predictor, from the lowest score (every drive alerts) to
+    the highest, with the threshold chosen on validation marked by a dot. Logistic regression is 'lr64',
+    the double-precision fit used in the revised tables. Points above 50% precision are off the plot."""
     w, h = 6.4, 4.0
-    xmap = lambda r: w * r / 0.7
+    xmap = lambda r: w * r / 1.0
     ymap = lambda p: h * p / 0.5
-    out = ["% --- precision-recall, 2025 test year (exp1_pr_curve.csv) ---",
+    out = ["% --- precision-recall, 2025 test year, all thresholds (exp1_r1_pr_curve_full.csv) ---",
            "\\begin{tikzpicture}[x=1cm,y=1cm]"]
-    out += axis(w, h, [(v, f"{v:.1f}") for v in (0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7)],
+    out += axis(w, h, [(v, f"{v:.1f}") for v in (0, 0.2, 0.4, 0.6, 0.8, 1.0)],
                 [(v, f"{v:.1f}") for v in (0, 0.1, 0.2, 0.3, 0.4, 0.5)],
                 "Recall (share of failures caught)", "Precision (share of alerts that are true)", xmap, ymap)
     style = {"hgb": ("solid", "Gradient boosting"), "rf": ("dashed", "Random forest"),
-             "lr": ("densely dotted", "Logistic regression")}
-    data = rows(f"{res}/exp1_pr_curve.csv")
+             "lr64": ("densely dotted", "Logistic regression")}
+    data = rows(f"{res}/exp1_r1_pr_curve_full.csv")
     for i, (m, (dash, label)) in enumerate(style.items()):
-        pts = sorted(((float(r["recall"]), float(r["precision"])) for r in data if r["model"] == m))
-        coords = " -- ".join(f"({xmap(x):.3f},{ymap(y):.3f})" for x, y in pts if x <= 0.7 and y <= 0.5)
+        mine = [r for r in data if r["model"] == m]
+        pts = sorted((float(r["alert_recall"]), float(r["alert_precision"])) for r in mine)
+        coords = " -- ".join(f"({xmap(x):.3f},{ymap(y):.3f})" for x, y in pts if y <= 0.5)
         out.append(f"  \\draw[thick, {dash}] {coords};")
+        for r in mine:
+            if r["operating_threshold"] == "True":
+                out.append(f"  \\fill ({xmap(float(r['alert_recall'])):.3f},"
+                           f"{ymap(float(r['alert_precision'])):.3f}) circle (1.4pt);")
         out.append(f"  \\draw[thick, {dash}] ({w - 2.9:.2f},{h - 0.3 - 0.32 * i:.2f}) -- ++(0.5,0) "
                    f"node[right, font=\\scriptsize] {{{label}}};")
     out.append("\\end{tikzpicture}")

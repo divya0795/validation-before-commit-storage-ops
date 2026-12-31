@@ -27,4 +27,9 @@ by the commands in `PROTOCOL.md` and are not stored.
 
 Public repository: https://github.com/divya0795/validation-before-commit-storage-ops
 
-A DOI will be added here when the archive is deposited.
+Archived at Zenodo. Concept DOI (always resolves to the latest version):
+https://doi.org/10.5281/zenodo.25095163
+
+Version `v1.0.0`, the version the article was first reviewed against: https://doi.org/10.5281/zenodo.25095164
+
+Version `v1.1.0` is the version used in the revised article.

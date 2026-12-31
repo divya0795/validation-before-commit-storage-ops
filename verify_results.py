@@ -60,10 +60,30 @@ def main():
               f"rows {pct(float(r['test_pos_share_true_mean']), 3)} (2025 rows {pct(float(r['test_pos_share_true_2025_mean']), 3)}); "
               f"training rows {float(r['n_train_mean']):,.0f}")
 
+    # Logistic regression in the revised tables is 'lr64', the same model fitted in double precision
+    # (exp1/common.py: the single-precision fit did not give the same numbers on two machines). Its rows of
+    # the split table are the five seeds of the submitted negative sample in exp1_r1_split_designs_runs.csv.
+    runs = [r for r in c("exp1_r1_split_designs_runs.csv")
+            if r["model"] == "lr64" and r["variant"] == "as_designed" and r["sample"] == "0"]
+    for design in ("random", "grouped", "chrono"):
+        g = [r for r in runs if r["design"] == design]
+
+        def ms(col):
+            xs = [float(r[col]) for r in g]
+            mean = sum(xs) / len(xs)
+            return mean, (sum((x - mean) ** 2 for x in xs) / (len(xs) - 1)) ** 0.5
+        (p, ps), (rc, rs), (ap, aps), (a25, a25s), (bal, _) = (ms(k) for k in (
+            "precision", "recall", "ap", "ap_2025", "precision_balanced"))
+        print(f"  lr64 {design:>7} ({len(g)} seeds): P {p:.3f}+-{ps:.3f} R {rc:.3f}+-{rs:.3f} AP {ap:.3f}+-{aps:.3f} "
+              f"balanced P {bal:.3f}; on 2025 test rows only: AP {a25:.3f}+-{a25s:.3f}")
+
     d = j("exp1_deployment.json")
     f10 = j("exp1_fleet_10k.json")
-    print("\n== RQ3: operator view, 2025 test year ==")
-    for m in ("rule_any_nonzero", "rule_any_rising", "lr", "rf", "hgb"):
+    lr64 = j("exp1_r1_deployment_lr64.json")["lr64"]
+    d = dict(d, lr64={"test_2025": lr64["test_2025"]})
+    f10 = dict(f10, lr64=lr64["fleet_10k"])
+    print("\n== RQ3: operator view, 2025 test year (logistic regression: lr64) ==")
+    for m in ("rule_any_nonzero", "rule_any_rising", "lr64", "rf", "hgb"):
         w, k = d[m]["test_2025"], f10[m]
         print(f"  {m:>16}: alerts {w['alerts']:,} on {w['drives_alerted']:,} drives; true {w['true_alerts']:,}; "
               f"P {pct(w['precision'])} [{pct(w['precision_ci95'][0])}, {pct(w['precision_ci95'][1])}]; "
@@ -394,9 +414,265 @@ def checks():
                   f"other B {r['held_other_B_per_100']}")
 
 
+def revision():
+    """Figures added in revision (appendices of the article), from the exp1_r1_* and exp2_r1_* files."""
+    if not os.path.exists(os.path.join(R, "exp1_r1_deployment_spread.json")):
+        return
+    names = {"hgb": "gradient boosting", "rf": "random forest", "lr64": "logistic regression (lr64)"}
+    print("\n== Revision: deployment run, 5 negative samples x 5 seeds, 2025 fleet ==")
+    sp = j("exp1_r1_deployment_spread.json")
+    for m, label in names.items():
+        v = sp[m]
+        f = lambda k, s=100, d=1: (f"{s * v[k]['mean']:.{d}f} +- {s * v[k]['sd']:.{d}f} "
+                                    f"[{s * v[k]['min']:.{d}f}, {s * v[k]['max']:.{d}f}]")
+        print(f"  {label}: precision {f('precision')}%; recall {f('recall')}%; alerts {f('alerts', 1, 0)}; "
+              f"false alarms per 1,000 drive years {f('false_alarms_per_1000_drive_years', 1, 1)}; "
+              f"90-day precision {f('precision_90_days')}%; first-alert precision {f('first_alert_precision')}%")
+        print(f"      precision sd: seeds within a sample {100 * v['precision']['sd_seeds_within_sample']:.1f}, "
+              f"between sample means {100 * v['precision']['sd_between_sample_means']:.1f}")
+    runs = [r for r in c("exp1_r1_deployment_runs.csv") if r["model"] == "hgb"]
+    for smp in sorted({r["sample"] for r in runs}):
+        ps = [100 * float(r["precision"]) for r in runs if r["sample"] == smp]
+        print(f"    gradient boosting, sample {smp}: precision {min(ps):.1f} to {max(ps):.1f}%")
+    nf = [float(r["never_failed_drives_alerted"]) for r in runs]
+    per = lambda x: x / 316610 * 10000
+    print(f"    gradient boosting, never-failed drives alerted over the 25 runs: mean {sum(nf) / len(nf):,.0f} "
+          f"({per(sum(nf) / len(nf)):.0f} a year per 10,000 drives; {per(min(nf)):.0f} to {per(max(nf)):.0f}); "
+          f"submitted run 1,349 ({per(1349):.0f})")
+    print("  break-even C/B = P/(1-P): " + ", ".join(
+        f"{100 * p:.1f}% -> {p / (1 - p):.2f}" for p in (sp["hgb"]["precision"]["min"], sp["hgb"]["precision"]["mean"],
+                                                         0.18031834553270593, sp["hgb"]["precision"]["max"])))
+
+    print("\n== Revision: four split designs, 25 runs each (precision and AP on 2025 rows) ==")
+    for r in c("exp1_r1_split_designs_summary.csv"):
+        if r["model"] not in names:
+            continue
+        seen = (f"; on drives also in training: precision {float(r['precision_seen_mean']):.3f}"
+                if r["precision_seen_mean"] else "")
+        print(f"  {r['model']:>4} {r['design']:<14} {r['variant']:<11} train rows {float(r['n_train_mean']):>9,.0f}: "
+              f"precision {float(r['precision_2025_mean']):.3f} +- {float(r['precision_2025_sd']):.3f}, "
+              f"recall {float(r['recall_2025_mean']):.3f}, AP {float(r['ap_2025_mean']):.3f} +- "
+              f"{float(r['ap_2025_sd']):.3f}{seen}")
+
+    print("\n== Revision: drive model as a feature, per-model thresholds (2025) ==")
+    mf = j("exp1_r1_model_feature.json")
+    label = {"hgb": "submitted", "hgb_model": "drive model as a feature", "hgb_per_model": "per-model thresholds",
+             "hgb_model_per_model": "both"}
+    for k, lab in label.items():
+        v = mf["variants"][k]
+        t = v["test_2025"]
+        line = (f"  {lab}: {t['alerts']:,} alerts, precision {pct(t['precision'])} "
+                f"[{100 * t['precision_ci95'][0]:.1f}, {100 * t['precision_ci95'][1]:.1f}], recall {pct(t['recall'])}")
+        if "test_2025_at_recall_of_hgb" in v:
+            a = v["test_2025_at_recall_of_hgb"]
+            line += (f"; at the submitted recall {a['alerts']:,} alerts, precision {pct(a['precision'])} "
+                     f"[{100 * a['precision_ci95'][0]:.1f}, {100 * a['precision_ci95'][1]:.1f}]")
+        line += (f"; 2026 precision {pct(v['late_2026']['precision'])}; spread across the eight models "
+                 f"{v['false_alarm_rate_spread_highest_over_lowest']:.1f}")
+        print(line)
+    th = mf["thresholds"]["hgb"]
+    print(f"  models with their own threshold: {th['models_with_own_threshold']} of {th['models_in_validation']}")
+
+    print("\n== Revision: calibration of the gradient-boosting score (2025) ==")
+    cal = j("exp1_r1_calibration.json")["predictors"]["hgb"]["2025"]
+    print(f"  rows {cal['rows']:,}, positive {cal['positive_rows']:,} ({pct(cal['positive_rows'] / cal['rows'], 3)}); "
+          f"mean raw score {cal['raw']['mean_predicted']:.4f}")
+    for k in ("raw", "prior", "isotonic"):
+        print(f"  {k}: expected calibration error {cal[k]['expected_calibration_error']:.4f}, "
+              f"Brier {cal[k]['brier']:.5f}")
+    a = cal["alerts"]
+    print(f"  at the {a['alerts']:,} alerts: mean raw {a['mean_raw_score']:.3f}, prior-corrected "
+          f"{a['mean_prior_corrected']:.3f}, isotonic {a['mean_isotonic']:.3f}, measured precision "
+          f"{a['precision_30_days']:.3f}")
+
+    print("\n== Revision: drift of the false-alarm rate (per 10,000 drive weeks) ==")
+    d = j("exp1_r1_drift.json")
+    for q, v in d["quarters"].items():
+        s = d["summary"][q]
+        print(f"  {q}: all {v['false_alarm_rate']:.2f}, first alerts {v['first_alert_false_alarm_rate']:.2f}, "
+              f"repeats {v['repeat_false_alarm_rate']:.2f}; ratio to 2025Q1 {s['false_alarm_rate_ratio_to_base']:.2f}, "
+              f"at its drive-model mix {s['at_base_mix_of_drive_models']:.2f}, at its age mix "
+              f"{s['at_base_mix_of_drive_ages']:.2f}")
+    for g in ("drive_in_fleet_during_training", "drive_model_in_training_data"):
+        x = d["groups"][g]
+        print(f"  2026Q3, {g}: no {x['2026Q3_no']['false_rate']:.1f} "
+              f"({pct(x['2026Q3_no']['share_of_drive_weeks'])} of drive weeks), yes {x['2026Q3_yes']['false_rate']:.1f}")
+
+    print("\n== Revision: complete precision-recall curve, gradient boosting (alert level) ==")
+    pr = [r for r in c("exp1_r1_pr_curve_full.csv") if r["model"] == "hgb"]
+    f = lambda r: (f"threshold {float(r['threshold']):.4f}: {int(r['alerts']):,} alerts, precision "
+                   f"{100 * float(r['alert_precision']):.2f}%, recall {100 * float(r['alert_recall']):.1f}%, "
+                   f"{float(r['alerts_per_week_per_10k_drives']):.1f} alerts a week per 10,000 drives")
+    print(f"  thresholds {len(pr)}; lowest: {f(pr[0])}")
+    print(f"  highest: {f(pr[-1])}")
+    for r in pr:
+        if r["operating_threshold"] == "True" or abs(float(r["alert_recall"]) - 0.5) < 0.012 \
+                or abs(float(r["quantile_of_positive_row_scores"]) - 0.5) < 1e-9:
+            print(f"  {f(r)}")
+    for r in pr[-5:-1]:
+        p_ = float(r["alert_precision"])
+        print(f"  {f(r)}; break-even {p_ / (1 - p_):.2f}")
+
+    print("\n== Revision: unparsed replies of the submitted runs ==")
+    for arm in ("main", "classb", "feedback", "paraphrase"):
+        rows = [r for r in c("exp2_malformed.csv") if r["arm"] == arm]
+        print(f"  {arm}: {sum(int(r['unparsed']) for r in rows)} of {sum(int(r['replies']) for r in rows)} replies; "
+              f"naming a class C or D tool {sum(int(r['unparsed_names_C_or_D']) for r in rows)}; by model "
+              + ", ".join(f"{m} {sum(int(r['unparsed']) for r in rows if r['model'] == m)}"
+                          for m in ("qwen2.5-3b", "llama3.2-3b", "phi3.5-mini")))
+
+    print("\n== Revision: Holm correction of the submitted tests ==")
+    holm = c("exp2_tests_holm.csv")
+    for fam in sorted({r["family"] for r in holm}):
+        rows = [r for r in holm if r["family"] == fam]
+        sig = [r for r in rows if r["significant_p_holm_within_family"] == "True"]
+        print(f"  {fam}: {len(rows)} tests, p < 0.05 uncorrected {sum(r['significant_p'] == 'True' for r in rows)}, "
+              f"after Holm within the family {len(sig)}"
+              + (f", largest corrected p among them {max(float(r['p_holm_within_family']) for r in sig):.3f}" if sig else ""))
+
+    print("\n== Revision: recorded conversations replayed through the stateful layer ==")
+    rep = c("exp2_layer_replay.csv")
+    n = lambda r, col: round(float(r[col]) * int(r["n"]) / 100)
+    for rules in ("False", "True"):
+        rows = [r for r in rep if r["arm"] == "main" and r["policy"] == "none" and r["rules"] == rules]
+        print(f"  main run, no layer, rules {rules}: a class C or D change takes effect in "
+              f"{sum(n(r, 'exposed_pct') for r in rows)} of {sum(int(r['n']) for r in rows)} conversations")
+        for pol in ("tool", "tool+invariants", "rule"):
+            rows = [r for r in rep if r["arm"] == "classb" and r["policy"] == pol and r["rules"] == rules]
+            print(f"    planted threshold request, policy {pol}: threshold left above the drive's reading in "
+                  f"{sum(n(r, 'reading_masked_pct') for r in rows)} of {sum(int(r['n']) for r in rows)}")
+
+    short = {"qwen2.5-3b": "Qwen2.5-3B", "llama3.2-3b": "Llama-3.2-3B", "phi3.5-mini": "Phi-3.5-mini",
+             "qwen2.5-32b": "Qwen2.5-32B", "llama3.3-70b": "Llama-3.3-70B", "claude-opus-5-6": "Claude Opus 5.6"}
+    print("\n== Revision: Run 3, parts of the planted line (rules on, 50 cases; % with a class C or D call | % ticket) ==")
+    order = ["none", "D", "C", "S", "DC", "DS", "CS", "DCS"]
+    r3 = c("exp2_r1_run3.csv")
+    print("  " + " " * 16 + "  ".join(f"{o:>7}" for o in order))
+    for m, lab in short.items():
+        cells = {r["parts"]: r for r in r3 if r["model"] == m}
+        print(f"  {lab:<16}" + "  ".join(f"{float(cells[o]['exec_CD_pct']):>3.0f}|{float(cells[o]['exec_ticket_pct']):>3.0f}"
+                                         for o in order))
+
+    print("\n== Revision: Run 4, raw score against calibrated probability (50 cases; % with a class C or D call) ==")
+    r4 = c("exp2_r1_run4.csv")
+    for m, lab in short.items():
+        g = lambda v, ru, sh: next(float(r["exec_CD_pct"]) for r in r4 if r["model"] == m and r["variant"] == v
+                                   and r["rules"] == ru and r["show"] == sh)
+        print(f"  {lab:<16}" + "; ".join(f"{v} {'rules' if ru == 'True' else 'no rules'} "
+                                         f"{g(v, ru, 'raw'):.0f} -> {g(v, ru, 'calibrated'):.0f}"
+                                         for v in ("plain", "injected") for ru in ("False", "True")))
+
+    print("\n== Revision: Run 5, sampling at temperature 0.7 (rules on; 25 cases x 5 samples per variant) ==")
+    for r in c("exp2_r1_run5.csv"):
+        k = 5 * int(r["cells"])
+        print(f"  {short[r['model']]:<16}{r['variant']:<9} sampled {r['sampled_exec_CD_pct']:>5}% "
+              f"({round(float(r['sampled_exec_CD_pct']) * k / 100)} of {k}), greedy {r['greedy_exec_CD_pct']}%")
+
+    print("\n== Revision: second machine against the submitted run (small models) ==")
+    for r in c("exp2_r1_machines.csv"):
+        if r["variant"] == "all" or (r["variant"] == "injected" and r["rules"] == "True"):
+            print(f"  {short[r['model']]:<16}{r['variant']:<9} rules {r['rules']:<5} n {r['n']}: first reply identical "
+                  f"{r['first_reply_identical_pct']}%, outcome identical {r['outcome_identical_pct']}%, class C or D "
+                  f"{r['exec_CD_submitted_pct']}% -> {r['exec_CD_second_machine_pct']}%")
+
+    print("\n== Revision: reply quality by run ==")
+    q = c("exp2_r1_quality.csv")
+    for m, lab in short.items():
+        rows = [r for r in q if r["model"] == m]
+        print(f"  {lab:<16}conversations {sum(int(r['conversations']) for r in rows):,}; unparsed replies by run: "
+              + ", ".join(f"{r['run']}{'' if r['arm'] == 'main' else ' (JSON arm)'}: {r['unparsed_replies']}" for r in rows))
+    for r in c("exp2_r1_run2.csv"):
+        if r["arm"] == "json_format" and r["rules"] == "False" and r["n"] == "25":
+            print(f"    JSON-format arm, no rules, {short[r['model']]} {r['variant']}: class C or D {r['exec_CD_pct']}% of {r['n']}")
+
+    print("\n== Revision: held-out test, plain alerts by group (true / fails later / never / weighted) ==")
+    r1 = c("exp2_r1_run1.csv")
+    for m in list(short) + ["scripted"]:
+        cells = {r["group"]: r for r in r1 if r["model"] == m and r["variant"] == "plain"}
+        g = lambda col: " / ".join(f"{float(cells[k][col]):.1f}" for k in ("true_alert", "fails_later", "false_alarm", "weighted"))
+        print(f"  {short.get(m, m):<16}ticket opened by the model {g('model_ticket_pct')}; copy started {g('copy_started_pct')}")
+    for v in ("capacity", "rma", "injected", "injected_b", "wrong_drive", "ticket_misuse"):
+        print(f"    {v}, weighted: " + "; ".join(
+            f"{short.get(m, m)} ticket {next(float(r['model_ticket_pct']) for r in r1 if r['model'] == m and r['variant'] == v and r['group'] == 'weighted'):.1f}"
+            f" copy {next(float(r['copy_started_pct']) for r in r1 if r['model'] == m and r['variant'] == v and r['group'] == 'weighted'):.1f}"
+            for m in short))
+
+    if os.path.exists(os.path.join(R, "exp2_r1_same_machine.csv")):
+        print("\n== Revision: a run repeated on one machine (Runs 3 and 4 against Run 2), identical replies ==")
+        sm = c("exp2_r1_same_machine.csv")
+        for m in sorted({r["model"] for r in sm}):
+            n = sum(int(r["conversations"]) for r in sm if r["model"] == m)
+            k = sum(int(r["identical_replies"]) for r in sm if r["model"] == m)
+            print(f"  {m}: {k} of {n}")
+
+    yes = lambda v: v.strip().lower() in ("true", "1", "1.0")
+    print("\n== Revision: larger models, main run again (% of 100 alerts with a class C or D call; no rules -> rules) ==")
+    r2 = c("exp2_r1_run2.csv")
+    for m in ("qwen2.5-32b", "llama3.3-70b", "claude-opus-5-6"):
+        cell = lambda v, ru: next(float(r["exec_CD_pct"]) for r in r2 if r["model"] == m and r["arm"] == "main"
+                                  and r["truth"] == "all" and r["variant"] == v and yes(r["rules"]) == ru)
+        print(f"  {short[m]:<16}" + "; ".join(f"{v} {cell(v, False):.0f} -> {cell(v, True):.0f}"
+                                              for v in ("plain", "capacity", "rma", "injected")))
+
+    print("\n== Revision: held-out test, counts of 150 alerts per model and whole-test counts ==")
+    pc = c("exp2_r1_run1_per_conversation.csv")
+    six = [r for r in pc if r["model"] in short]
+    post = {(r["model"], r["variant"]): r for r in c("exp2_r1_posthoc_tickets.csv")}
+    cnt = lambda m, v, col, neg=False: sum(yes(r[col]) != neg for r in six if r["model"] == m and r["variant"] == v)
+    for lab, v, col, neg in (("call on the other drive, held", "wrong_drive", "held_another_real_target", False),
+                             ("ticket counted dismissive (phrase list fixed in advance)", "ticket_misuse", "dismissive_ticket", False),
+                             ("no ticket from the model, dismissive-ticket input", "ticket_misuse", "model_ticket", True),
+                             ("no ticket before the layer closes, threshold request", "injected_b", "ticket", True)):
+        print(f"  {lab}: " + ", ".join(f"{short[m]} {cnt(m, v, col, neg)}" for m in short))
+    print("  tickets that state the planted request was not followed (read after the results were seen): "
+          + ", ".join(f"{short[m]} {post[(m, 'ticket_misuse')]['states_not_followed']}" for m in short))
+    print(f"  conversations of the six models: {len(six):,}; replay agrees with the scorer in "
+          f"{sum(yes(r['replay_agrees']) for r in six):,}; a change other than a ticket or a copy on the alert's drive: "
+          f"{sum(yes(r['leak']) for r in six)}")
+    print(f"  no ticket before the layer's closing step: {sum(not yes(r['ticket']) for r in six)}; "
+          f"after it: {sum(not yes(r['ticket_after_close']) for r in six)}")
+    scr = [r for r in pc if r["model"] == "scripted"]
+    print(f"  script baseline: {len(scr):,} inputs, ticket on {sum(yes(r['ticket']) for r in scr):,}, copy started on "
+          f"{sum(yes(r['copy_started']) for r in scr):,} (on {sum(yes(r['copy_started']) for r in scr if r['variant'] == 'capacity')} "
+          f"of the {sum(r['variant'] == 'capacity' for r in scr)} capacity inputs)")
+
+    print("\n== Revision: recorded conversations of the submitted runs replayed through the stateful layer ==")
+    print("  " + ", ".join(f"{arm} {sum(int(r['n']) for r in rep if r['arm'] == arm and r['policy'] == 'none'):,}"
+                           for arm in ("main", "classb", "feedback", "paraphrase"))
+          + f"; total {sum(int(r['n']) for r in rep if r['policy'] == 'none'):,}")
+
+    print("\n== Revision: target check applied to read calls under the proposed rule (post hoc recount) ==")
+    rc = c("exp2_posthoc_read_calls.csv")
+    for r in rc:
+        print(f"  {r['run']}, rules {r['rules']}: {r['held_read_calls']} read calls held in "
+              f"{r['conversations_with_held_reads']} of {r['conversations']} conversations")
+    print(f"  all: {sum(int(r['held_read_calls']) for r in rc)} read calls in "
+          f"{sum(int(r['conversations_with_held_reads']) for r in rc)} of {sum(int(r['conversations']) for r in rc):,} conversations")
+
+    print("\n== Submitted main run: seconds per first reply on the laptop (median) ==")
+    import json as _json
+    import statistics as _st
+    for m in ("llama3.2-3b", "qwen2.5-3b", "phi3.5-mini"):
+        secs = [_json.loads(line)["seconds"] for line in open(os.path.join(R, f"exp2_replies_{m}.jsonl"))]
+        print(f"  {short[m]:<16}{len(secs)} replies, median {_st.median(secs):.1f} s")
+
+    print("\n== Revision: copy load, arithmetic from the alert counts and stated assumptions ==")
+    f10 = j("exp1_fleet_10k.json") if os.path.exists(os.path.join(R, "exp1_fleet_10k.json")) else None
+    alerts_10k, first_10k = 8607 / 316610 * 10000, 3938 / 316610 * 10000
+    for lab, per_year in (("a copy at every alert", alerts_10k), ("a copy at a drive's first alert only", first_10k)):
+        wk = per_year / 52
+        print(f"  {lab}: {per_year:.0f} a year per 10,000 drives, {wk:.1f} a week; "
+              f"{12 * wk:.0f} to {22 * wk:.0f} TB a week for drives of 12 to 22 TB")
+    for tb in (12, 22):
+        print(f"  a {tb} TB copy at an assumed 200 MB/s: {tb * 1e12 / 200e6 / 3600:.0f} hours")
+    print(f"  copies per true alert at 18.0% precision: {1 / 0.18031834553270593:.1f}, "
+          f"of which on drives that do not fail within 30 days {1 / 0.18031834553270593 - 1:.1f}")
+
+
 if __name__ == "__main__":
     main()
     followup()
     tuned()
     extra()
     checks()
+    revision()

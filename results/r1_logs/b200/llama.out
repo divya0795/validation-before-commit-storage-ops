@@ -1,0 +1,11 @@
+2026-12-31 09:06:48 llama3.3-70b: checks passed (Python 3.12.3, vllm 0.36.0, 1 GPUs with 183 GB, driver 580.196.07)
+2026-12-31 09:06:48 llama3.3-70b: serving unsloth/Llama-3.3-70B-Instruct at 99cd0d2c829e92a67c844f9144c2509632e5c87f on 1 GPUs, parser llama3_json 
+2026-12-31 09:12:59 llama3.3-70b: server ready
+2026-12-31 09:13:13 llama3.3-70b: smoke test of llama3.3-70b: 35 conversations, 35 native tool calls, passed
+   1050 ../results/exp2_r1_run1_llama3.3-70b.jsonl
+   1000 ../results/exp2_r1_run2_llama3.3-70b.jsonl
+    400 ../results/exp2_r1_run3_llama3.3-70b.jsonl
+    400 ../results/exp2_r1_run4_llama3.3-70b.jsonl
+    500 ../results/exp2_r1_run5_llama3.3-70b.jsonl
+   3350 total
+2026-12-31 09:29:19 llama3.3-70b: end (status 0)

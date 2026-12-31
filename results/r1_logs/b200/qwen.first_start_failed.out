@@ -1,0 +1,33 @@
+2026-12-31 08:46:06 qwen2.5-32b: checks passed (Python 3.12.3, vllm 0.36.0, 1 GPUs with 183 GB, driver 580.196.07)
+2026-12-31 08:46:06 qwen2.5-32b: serving Qwen/Qwen2.5-32B-Instruct at 5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd on 1 GPUs, parser hermes 
+2026-12-31 08:48:57 qwen2.5-32b: the server did not come up; last lines of /home/idea609/idea609_r1/exp2/../logs_r1/vllm_qwen2.5-32b.log:
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/idea609/venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 94, in build_async_engine_client_from_engine_args
+    async_llm = AsyncLLM.from_vllm_config(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/idea609/venv/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py", line 286, in from_vllm_config
+    return cls(
+           ^^^^
+  File "/home/idea609/venv/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py", line 209, in __init__
+    self.engine_core = EngineCoreClient.make_async_mp_client(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/idea609/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 172, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/idea609/venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 185, in make_async_mp_client
+    return AsyncMPClient(
+           ^^^^^^^^^^^^^^
+  File "/home/idea609/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 172, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/idea609/venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 1222, in __init__
+    super().__init__(
+  File "/home/idea609/venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 745, in __init__
+    with launch_core_engines(
+  File "/usr/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/home/idea609/venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1427, in launch_core_engines
+    wait_for_engine_startup(
+  File "/home/idea609/venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1511, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}

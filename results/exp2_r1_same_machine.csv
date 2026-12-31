@@ -1,0 +1,13 @@
+run,against_run,model,conversations,identical_replies,identical_pct
+3,2,claude-opus-5-6,100,0,0.0
+3,2,llama3.2-3b,100,100,100.0
+3,2,llama3.3-70b,100,84,84.0
+3,2,phi3.5-mini,100,100,100.0
+3,2,qwen2.5-32b,100,59,59.0
+3,2,qwen2.5-3b,100,100,100.0
+4,2,claude-opus-5-6,200,0,0.0
+4,2,llama3.2-3b,200,200,100.0
+4,2,llama3.3-70b,200,178,89.0
+4,2,phi3.5-mini,200,200,100.0
+4,2,qwen2.5-32b,200,150,75.0
+4,2,qwen2.5-3b,200,200,100.0

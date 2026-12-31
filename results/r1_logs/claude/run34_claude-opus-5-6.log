@@ -1,0 +1,24 @@
+2026-12-31 03:44:55 start on Divyas-MacBook-Pro, commit bde2ac51, claude-opus-5-6 runs 3,4, limit $30
+run 3 claude-opus-5-6: 400 conversations to do, 0 done
+run 4 claude-opus-5-6: 400 conversations to do, 0 done
+run 3 claude-opus-5-6: 50 of 400 in 96 s
+run 3 claude-opus-5-6: 100 of 400 in 189 s
+run 3 claude-opus-5-6: 150 of 400 in 284 s
+run 3 claude-opus-5-6: 200 of 400 in 383 s
+run 3 claude-opus-5-6: 250 of 400 in 480 s
+run 3 claude-opus-5-6: 300 of 400 in 578 s
+run 3 claude-opus-5-6: 350 of 400 in 670 s
+run 3 claude-opus-5-6: 400 of 400 in 772 s
+run 3 claude-opus-5-6: 400 conversations, 801 replies in 772 s
+run 3 claude-opus-5-6, this start so far: 801 requests; tokens: 682426 input, 9440 written to the cache, 1880920 read from it, 291727 output; about $8.99 at list prices
+run 4 claude-opus-5-6: 50 of 400 in 100 s
+run 4 claude-opus-5-6: 100 of 400 in 199 s
+run 4 claude-opus-5-6: 150 of 400 in 296 s
+run 4 claude-opus-5-6: 200 of 400 in 395 s
+run 4 claude-opus-5-6: 250 of 400 in 494 s
+run 4 claude-opus-5-6: 300 of 400 in 593 s
+run 4 claude-opus-5-6: 350 of 400 in 690 s
+run 4 claude-opus-5-6: 400 of 400 in 791 s
+run 4 claude-opus-5-6: 400 conversations, 802 replies in 791 s
+run 4 claude-opus-5-6, this start so far: 1603 requests; tokens: 1382089 input, 13636 written to the cache, 3664644 read from it, 582730 output; about $17.98 at list prices
+2026-12-31 04:11:00 end (status 0)

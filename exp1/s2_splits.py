@@ -22,8 +22,8 @@ import numpy as np
 import pandas as pd
 
 from common import (FEATURES, NEG_WEIGHT, TEST_END, TEST_SHARE, TEST_START, TRAIN_END, TRAIN_SHARE,
-                    VAL_END, VAL_SHARE, VAL_START, average_precision_weighted, best_f1_threshold,
-                    make_model, prf, weighted_counts)
+                    VAL_END, VAL_SHARE, VAL_START, average_precision_row_order, average_precision_weighted,
+                    best_f1_threshold, make_model, prf, weighted_counts)
 
 MODELS = ("hgb", "rf", "lr")
 
@@ -79,6 +79,10 @@ def main():
                 rows.append(dict(seed=seed, design=design, model=name, threshold=thr,
                                  precision=p, recall=r, f1=f1,
                                  ap=average_precision_weighted(y[te], s_te, NEG_WEIGHT),
+                                 # the submitted manuscript's version, which depended on the order of
+                                 # tied rows; written beside the corrected value so the change is on record
+                                 ap_submitted=average_precision_row_order(y[te], s_te, NEG_WEIGHT),
+                                 ap_2025_submitted=average_precision_row_order(y25, s25, NEG_WEIGHT),
                                  precision_balanced=p_bal, fpr=fpr,
                                  precision_2025=p5, recall_2025=r5,
                                  ap_2025=average_precision_weighted(y25, s25, NEG_WEIGHT),
@@ -97,7 +101,7 @@ def main():
     df.to_csv(os.path.join(out, "exp1_split_designs_runs.csv"), index=False)
     cols = ["precision", "recall", "f1", "ap", "precision_balanced", "test_pos_rows_with_drive_in_train",
             "precision_2025", "recall_2025", "ap_2025", "test_pos_share_true", "test_pos_share_true_2025",
-            "n_train", "n_test"]
+            "n_train", "n_test", "ap_submitted", "ap_2025_submitted"]
     summ = df.groupby(["model", "design"])[cols].agg(["mean", "std"]).round(6)
     summ.columns = ["_".join(c) for c in summ.columns]
     summ.reset_index().to_csv(os.path.join(out, "exp1_split_designs_summary.csv"), index=False)

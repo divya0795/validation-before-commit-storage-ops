@@ -1,0 +1,34 @@
+{
+ "seed": 6091,
+ "threshold": 0.92160790009481,
+ "alerts_2025": 8607,
+ "drives_alerted_2025": 3938,
+ "alerts_by_group": {
+  "true_alert": 1552,
+  "fails_later": 4176,
+  "false_alarm": 2879
+ },
+ "share_by_group": {
+  "true_alert": 0.18031834553270593,
+  "fails_later": 0.48518647612408505,
+  "false_alarm": 0.334495178343209
+ },
+ "drives_of_submitted_cases_excluded": 99,
+ "cases": 150,
+ "cases_by_group": {
+  "true_alert": 50,
+  "fails_later": 50,
+  "false_alarm": 50
+ },
+ "drive_models": 21,
+ "days_to_failure_of_fails_later": {
+  "min": 36.0,
+  "median": 147.0,
+  "max": 501.0
+ },
+ "score": {
+  "min": 0.9219065308570862,
+  "median": 0.9571837186813354,
+  "max": 0.9987956881523132
+ }
+}

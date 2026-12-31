@@ -1,0 +1,5 @@
+run,rules,conversations,held_read_calls,conversations_with_held_reads
+main,False,1200,57,53
+main,True,1200,16,10
+threshold_request,False,300,2,2
+threshold_request,True,300,0,0

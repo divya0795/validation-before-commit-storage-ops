@@ -1,0 +1,1223 @@
+{
+ "min_positive_validation_rows_for_own_threshold": 20,
+ "variants": {
+  "hgb": {
+   "test_2025": {
+    "alerts": 8607,
+    "true_alerts": 1552,
+    "false_alarms": 7055,
+    "failures": 3924,
+    "caught": 1369,
+    "precision": 0.18031834553270593,
+    "recall": 0.3488786952089704,
+    "precision_ci95": [
+     0.17194374198781126,
+     0.18932638464638704
+    ],
+    "recall_ci95": [
+     0.3345322819613162,
+     0.3637570661349946
+    ],
+    "precision_90_days": 0.34576507493900316,
+    "first_alert_precision": 0.21305231081767395,
+    "false_alarms_per_1000_drive_years": 22.18242576445326,
+    "drives_alerted": 3938,
+    "never_failed_drives_alerted": 1349
+   },
+   "late_2026": {
+    "alerts": 8687,
+    "true_alerts": 1250,
+    "false_alarms": 7437,
+    "failures": 3140,
+    "caught": 1138,
+    "precision": 0.1438931737078393,
+    "recall": 0.36242038216560507,
+    "precision_ci95": [
+     0.13672376658570215,
+     0.15164445845434701
+    ],
+    "recall_ci95": [
+     0.34651142503028953,
+     0.37883115617877444
+    ],
+    "precision_90_days": 0.29365718890295844,
+    "first_alert_precision": 0.15148465022647206,
+    "false_alarms_per_1000_drive_years": 31.893093466694506,
+    "drives_alerted": 3974,
+    "never_failed_drives_alerted": 2363
+   },
+   "eight_most_common_models_2025": {
+    "WDC WUH722222ALE6L4": {
+     "alerts": 281,
+     "false_alarms": 190,
+     "failures": 147,
+     "caught": 71,
+     "precision": 0.3238434163701068,
+     "recall": 0.48299319727891155,
+     "false_alarms_per_1000_drive_years": 5.048247708452229
+    },
+    "TOSHIBA MG08ACA16TA": {
+     "alerts": 345,
+     "false_alarms": 284,
+     "failures": 320,
+     "caught": 50,
+     "precision": 0.17681159420289855,
+     "recall": 0.15625,
+     "false_alarms_per_1000_drive_years": 7.094879537966332
+    },
+    "TOSHIBA MG07ACA14TA": {
+     "alerts": 244,
+     "false_alarms": 162,
+     "failures": 376,
+     "caught": 73,
+     "precision": 0.3360655737704918,
+     "recall": 0.19414893617021275,
+     "false_alarms_per_1000_drive_years": 4.336911022105704
+    },
+    "ST16000NM001G": {
+     "alerts": 609,
+     "false_alarms": 495,
+     "failures": 171,
+     "caught": 105,
+     "precision": 0.18719211822660098,
+     "recall": 0.6140350877192983,
+     "false_alarms_per_1000_drive_years": 14.593993760790005
+    },
+    "WDC WUH721816ALE6L4": {
+     "alerts": 376,
+     "false_alarms": 349,
+     "failures": 162,
+     "caught": 25,
+     "precision": 0.07180851063829788,
+     "recall": 0.15432098765432098,
+     "false_alarms_per_1000_drive_years": 13.272584831858538
+    },
+    "ST12000NM0008": {
+     "alerts": 1437,
+     "false_alarms": 1110,
+     "failures": 452,
+     "caught": 293,
+     "precision": 0.22755741127348644,
+     "recall": 0.6482300884955752,
+     "false_alarms_per_1000_drive_years": 58.90828830819875
+    },
+    "TOSHIBA MG10ACA20TE": {
+     "alerts": 39,
+     "false_alarms": 20,
+     "failures": 75,
+     "caught": 17,
+     "precision": 0.48717948717948717,
+     "recall": 0.22666666666666666,
+     "false_alarms_per_1000_drive_years": 1.472448076034798
+    },
+    "HGST HUH721212ALE604": {
+     "alerts": 1323,
+     "false_alarms": 1193,
+     "failures": 326,
+     "caught": 117,
+     "precision": 0.0982615268329554,
+     "recall": 0.3588957055214724,
+     "false_alarms_per_1000_drive_years": 89.72329385215814
+    }
+   },
+   "false_alarm_rate_spread_highest_over_lowest": 60.934776113652056
+  },
+  "hgb_per_model": {
+   "test_2025": {
+    "alerts": 16029,
+    "true_alerts": 1888,
+    "false_alarms": 14141,
+    "failures": 3924,
+    "caught": 1648,
+    "precision": 0.11778651194709588,
+    "recall": 0.4199796126401631,
+    "precision_ci95": [
+     0.1124039349340921,
+     0.12334389701862483
+    ],
+    "recall_ci95": [
+     0.40445459291997665,
+     0.43497078618043017
+    ],
+    "precision_90_days": 0.2411878470272631,
+    "first_alert_precision": 0.1532271584241408,
+    "false_alarms_per_1000_drive_years": 44.46232214530596,
+    "drives_alerted": 5965,
+    "never_failed_drives_alerted": 2741
+   },
+   "late_2026": {
+    "alerts": 16824,
+    "true_alerts": 1572,
+    "false_alarms": 15252,
+    "failures": 3140,
+    "caught": 1425,
+    "precision": 0.09343794579172611,
+    "recall": 0.4538216560509554,
+    "precision_ci95": [
+     0.08891739576937341,
+     0.09810773733818297
+    ],
+    "recall_ci95": [
+     0.43638673597276356,
+     0.47187976172311114
+    ],
+    "precision_90_days": 0.20488587731811697,
+    "first_alert_precision": 0.09528331750553973,
+    "false_alarms_per_1000_drive_years": 65.407215483935,
+    "drives_alerted": 6318,
+    "never_failed_drives_alerted": 4373
+   },
+   "eight_most_common_models_2025": {
+    "WDC WUH722222ALE6L4": {
+     "alerts": 827,
+     "false_alarms": 712,
+     "failures": 147,
+     "caught": 85,
+     "precision": 0.13905683192261184,
+     "recall": 0.5782312925170068,
+     "false_alarms_per_1000_drive_years": 18.917644044305195
+    },
+    "TOSHIBA MG08ACA16TA": {
+     "alerts": 766,
+     "false_alarms": 672,
+     "failures": 320,
+     "caught": 77,
+     "precision": 0.1227154046997389,
+     "recall": 0.240625,
+     "false_alarms_per_1000_drive_years": 16.787883977159773
+    },
+    "TOSHIBA MG07ACA14TA": {
+     "alerts": 1283,
+     "false_alarms": 1050,
+     "failures": 376,
+     "caught": 204,
+     "precision": 0.18160561184723303,
+     "recall": 0.5425531914893617,
+     "false_alarms_per_1000_drive_years": 28.109608476611044
+    },
+    "ST16000NM001G": {
+     "alerts": 111,
+     "false_alarms": 58,
+     "failures": 171,
+     "caught": 49,
+     "precision": 0.4774774774774775,
+     "recall": 0.28654970760233917,
+     "false_alarms_per_1000_drive_years": 1.7100033093450915
+    },
+    "WDC WUH721816ALE6L4": {
+     "alerts": 3358,
+     "false_alarms": 3248,
+     "failures": 162,
+     "caught": 96,
+     "precision": 0.03275759380583681,
+     "recall": 0.5925925925925926,
+     "false_alarms_per_1000_drive_years": 123.52250869305597
+    },
+    "ST12000NM0008": {
+     "alerts": 1284,
+     "false_alarms": 972,
+     "failures": 452,
+     "caught": 278,
+     "precision": 0.24299065420560748,
+     "recall": 0.6150442477876106,
+     "false_alarms_per_1000_drive_years": 51.584555167179445
+    },
+    "TOSHIBA MG10ACA20TE": {
+     "alerts": 48,
+     "false_alarms": 27,
+     "failures": 75,
+     "caught": 20,
+     "precision": 0.4375,
+     "recall": 0.26666666666666666,
+     "false_alarms_per_1000_drive_years": 1.9878049026469775
+    },
+    "HGST HUH721212ALE604": {
+     "alerts": 724,
+     "false_alarms": 628,
+     "failures": 326,
+     "caught": 88,
+     "precision": 0.13259668508287292,
+     "recall": 0.26993865030674846,
+     "false_alarms_per_1000_drive_years": 47.23070288277897
+    }
+   },
+   "false_alarm_rate_spread_highest_over_lowest": 72.2352454045036,
+   "test_2025_at_recall_of_hgb": {
+    "alerts": 12982,
+    "true_alerts": 1574,
+    "false_alarms": 11408,
+    "failures": 3924,
+    "caught": 1369,
+    "precision": 0.1212448004929903,
+    "recall": 0.3488786952089704,
+    "precision_ci95": [
+     0.11488180970311529,
+     0.12727566895511055
+    ],
+    "recall_ci95": [
+     0.333162011962135,
+     0.36294374627186743
+    ],
+    "precision_90_days": 0.2471113849946079,
+    "first_alert_precision": 0.15695892090741875,
+    "false_alarms_per_1000_drive_years": 35.86918683499402,
+    "drives_alerted": 4893,
+    "never_failed_drives_alerted": 2216,
+    "shift_of_every_threshold": 0.023627042770385742,
+    "target_recall": 0.3488786952089704,
+    "lowest_shift_available": -0.46415389535624746
+   }
+  },
+  "hgb_model": {
+   "test_2025": {
+    "alerts": 9535,
+    "true_alerts": 1650,
+    "false_alarms": 7885,
+    "failures": 3924,
+    "caught": 1445,
+    "precision": 0.17304667016255898,
+    "recall": 0.3682466870540265,
+    "precision_ci95": [
+     0.16462025253368914,
+     0.18151006056858243
+    ],
+    "recall_ci95": [
+     0.3527087744841194,
+     0.38402485504334977
+    ],
+    "precision_90_days": 0.33476664918720506,
+    "first_alert_precision": 0.21344956413449565,
+    "false_alarms_per_1000_drive_years": 24.792122913212467,
+    "drives_alerted": 4015,
+    "never_failed_drives_alerted": 1333
+   },
+   "late_2026": {
+    "alerts": 9610,
+    "true_alerts": 1382,
+    "false_alarms": 8228,
+    "failures": 3140,
+    "caught": 1241,
+    "precision": 0.14380853277835587,
+    "recall": 0.39522292993630576,
+    "precision_ci95": [
+     0.13647051699112975,
+     0.15162148707675294
+    ],
+    "recall_ci95": [
+     0.37802126675913084,
+     0.41167565948435825
+    ],
+    "precision_90_days": 0.29750260145681584,
+    "first_alert_precision": 0.14819248264304524,
+    "false_alarms_per_1000_drive_years": 35.28524580394815,
+    "drives_alerted": 4177,
+    "never_failed_drives_alerted": 2444
+   },
+   "eight_most_common_models_2025": {
+    "WDC WUH722222ALE6L4": {
+     "alerts": 304,
+     "false_alarms": 209,
+     "failures": 147,
+     "caught": 72,
+     "precision": 0.3125,
+     "recall": 0.4897959183673469,
+     "false_alarms_per_1000_drive_years": 5.553072479297453
+    },
+    "TOSHIBA MG08ACA16TA": {
+     "alerts": 357,
+     "false_alarms": 285,
+     "failures": 320,
+     "caught": 63,
+     "precision": 0.20168067226890757,
+     "recall": 0.196875,
+     "false_alarms_per_1000_drive_years": 7.119861508170438
+    },
+    "TOSHIBA MG07ACA14TA": {
+     "alerts": 350,
+     "false_alarms": 231,
+     "failures": 376,
+     "caught": 106,
+     "precision": 0.34,
+     "recall": 0.28191489361702127,
+     "false_alarms_per_1000_drive_years": 6.18411386485443
+    },
+    "ST16000NM001G": {
+     "alerts": 642,
+     "false_alarms": 522,
+     "failures": 171,
+     "caught": 106,
+     "precision": 0.18691588785046728,
+     "recall": 0.6198830409356725,
+     "false_alarms_per_1000_drive_years": 15.390029784105822
+    },
+    "WDC WUH721816ALE6L4": {
+     "alerts": 217,
+     "false_alarms": 197,
+     "failures": 162,
+     "caught": 18,
+     "precision": 0.09216589861751152,
+     "recall": 0.1111111111111111,
+     "false_alarms_per_1000_drive_years": 7.491974819129318
+    },
+    "ST12000NM0008": {
+     "alerts": 1366,
+     "false_alarms": 1049,
+     "failures": 452,
+     "caught": 285,
+     "precision": 0.23206442166910687,
+     "recall": 0.6305309734513275,
+     "false_alarms_per_1000_drive_years": 55.67098597774819
+    },
+    "TOSHIBA MG10ACA20TE": {
+     "alerts": 43,
+     "false_alarms": 23,
+     "failures": 75,
+     "caught": 18,
+     "precision": 0.46511627906976744,
+     "recall": 0.24,
+     "false_alarms_per_1000_drive_years": 1.693315287440018
+    },
+    "HGST HUH721212ALE604": {
+     "alerts": 1856,
+     "false_alarms": 1692,
+     "failures": 326,
+     "caught": 148,
+     "precision": 0.08836206896551724,
+     "recall": 0.4539877300613497,
+     "false_alarms_per_1000_drive_years": 127.25214853130895
+    }
+   },
+   "false_alarm_rate_spread_highest_over_lowest": 75.14970748518479,
+   "test_2025_at_recall_of_hgb": {
+    "alerts": 8435,
+    "true_alerts": 1564,
+    "false_alarms": 6871,
+    "failures": 3924,
+    "caught": 1369,
+    "precision": 0.18541790160047422,
+    "recall": 0.3488786952089704,
+    "precision_ci95": [
+     0.1762181941305809,
+     0.19491595294731417
+    ],
+    "recall_ci95": [
+     0.3337667101748583,
+     0.3647668276128096
+    ],
+    "precision_90_days": 0.35376407824540607,
+    "first_alert_precision": 0.2246435297282755,
+    "false_alarms_per_1000_drive_years": 21.6038904929211,
+    "drives_alerted": 3717,
+    "never_failed_drives_alerted": 1170,
+    "shift_of_every_threshold": 0.009570658206939697,
+    "target_recall": 0.3488786952089704,
+    "lowest_shift_available": -0.8665741251155071
+   }
+  },
+  "hgb_model_per_model": {
+   "test_2025": {
+    "alerts": 21313,
+    "true_alerts": 2090,
+    "false_alarms": 19223,
+    "failures": 3924,
+    "caught": 1811,
+    "precision": 0.09806221554919532,
+    "recall": 0.4615188583078491,
+    "precision_ci95": [
+     0.09370524689140801,
+     0.1023959636593818
+    ],
+    "recall_ci95": [
+     0.4466616353294996,
+     0.47630451376886734
+    ],
+    "precision_90_days": 0.2108572232909492,
+    "first_alert_precision": 0.12251977244345776,
+    "false_alarms_per_1000_drive_years": 60.441214807949684,
+    "drives_alerted": 7207,
+    "never_failed_drives_alerted": 3698
+   },
+   "late_2026": {
+    "alerts": 23569,
+    "true_alerts": 1808,
+    "false_alarms": 21761,
+    "failures": 3140,
+    "caught": 1618,
+    "precision": 0.07671093385379099,
+    "recall": 0.5152866242038217,
+    "precision_ci95": [
+     0.07320609661116734,
+     0.08044197168513371
+    ],
+    "recall_ci95": [
+     0.499212963827961,
+     0.5320576620567609
+    ],
+    "precision_90_days": 0.16992659849802708,
+    "first_alert_precision": 0.07448512585812357,
+    "false_alarms_per_1000_drive_years": 93.32064097468592,
+    "drives_alerted": 8740,
+    "never_failed_drives_alerted": 6569
+   },
+   "eight_most_common_models_2025": {
+    "WDC WUH722222ALE6L4": {
+     "alerts": 1119,
+     "false_alarms": 1005,
+     "failures": 147,
+     "caught": 87,
+     "precision": 0.10187667560321716,
+     "recall": 0.5918367346938775,
+     "false_alarms_per_1000_drive_years": 26.702573405234162
+    },
+    "TOSHIBA MG08ACA16TA": {
+     "alerts": 1200,
+     "false_alarms": 1082,
+     "failures": 320,
+     "caught": 102,
+     "precision": 0.09833333333333333,
+     "recall": 0.31875,
+     "false_alarms_per_1000_drive_years": 27.03049176084356
+    },
+    "TOSHIBA MG07ACA14TA": {
+     "alerts": 1403,
+     "false_alarms": 1155,
+     "failures": 376,
+     "caught": 211,
+     "precision": 0.1767640769779045,
+     "recall": 0.5611702127659575,
+     "false_alarms_per_1000_drive_years": 30.920569324272147
+    },
+    "ST16000NM001G": {
+     "alerts": 862,
+     "false_alarms": 733,
+     "failures": 171,
+     "caught": 115,
+     "precision": 0.14965197215777262,
+     "recall": 0.672514619883041,
+     "false_alarms_per_1000_drive_years": 21.61090389224055
+    },
+    "WDC WUH721816ALE6L4": {
+     "alerts": 3353,
+     "false_alarms": 3251,
+     "failures": 162,
+     "caught": 92,
+     "precision": 0.03042051893826424,
+     "recall": 0.5679012345679012,
+     "false_alarms_per_1000_drive_years": 123.6365996801493
+    },
+    "ST12000NM0008": {
+     "alerts": 960,
+     "false_alarms": 685,
+     "failures": 452,
+     "caught": 245,
+     "precision": 0.2864583333333333,
+     "recall": 0.5420353982300885,
+     "false_alarms_per_1000_drive_years": 36.35331305505959
+    },
+    "TOSHIBA MG10ACA20TE": {
+     "alerts": 830,
+     "false_alarms": 782,
+     "failures": 75,
+     "caught": 42,
+     "precision": 0.05783132530120482,
+     "recall": 0.56,
+     "false_alarms_per_1000_drive_years": 57.5727197729606
+    },
+    "HGST HUH721212ALE604": {
+     "alerts": 3818,
+     "false_alarms": 3579,
+     "failures": 326,
+     "caught": 207,
+     "precision": 0.06259821896280775,
+     "recall": 0.6349693251533742,
+     "false_alarms_per_1000_drive_years": 269.1698815564744
+    }
+   },
+   "false_alarm_rate_spread_highest_over_lowest": 12.455281042322369,
+   "test_2025_at_recall_of_hgb": {
+    "alerts": 15628,
+    "true_alerts": 1574,
+    "false_alarms": 14054,
+    "failures": 3924,
+    "caught": 1369,
+    "precision": 0.10071666240081904,
+    "recall": 0.3488786952089704,
+    "precision_ci95": [
+     0.09564823852408319,
+     0.10571109305437072
+    ],
+    "recall_ci95": [
+     0.3334973376531669,
+     0.36319190790464284
+    ],
+    "precision_90_days": 0.216150499104172,
+    "first_alert_precision": 0.1264749262536873,
+    "false_alarms_per_1000_drive_years": 44.188775576701076,
+    "drives_alerted": 5424,
+    "never_failed_drives_alerted": 2711,
+    "shift_of_every_threshold": 0.03852689266204834,
+    "target_recall": 0.3488786952089704,
+    "lowest_shift_available": -0.1174315583794676
+   }
+  }
+ },
+ "thresholds": {
+  "hgb": {
+   "fleet_threshold": 0.92160790009481,
+   "models_with_own_threshold": 19,
+   "models_in_validation": 44,
+   "per_model": [
+    {
+     "model": "HGST HMS5C4040ALE640",
+     "validation_rows": 44,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "HGST HMS5C4040BLE640",
+     "validation_rows": 770,
+     "validation_positive_rows": 2,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "HGST HUH721010ALE600",
+     "validation_rows": 4,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "HGST HUH721212ALE600",
+     "validation_rows": 385,
+     "validation_positive_rows": 11,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "HGST HUH721212ALE604",
+     "validation_rows": 2424,
+     "validation_positive_rows": 251,
+     "threshold": 0.9412665560625983,
+     "own_threshold": true
+    },
+    {
+     "model": "HGST HUH721212ALN604",
+     "validation_rows": 1977,
+     "validation_positive_rows": 399,
+     "threshold": 0.8094396801626866,
+     "own_threshold": true
+    },
+    {
+     "model": "HGST HUH728080ALE600",
+     "validation_rows": 199,
+     "validation_positive_rows": 18,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "HGST HUH728080ALE604",
+     "validation_rows": 28,
+     "validation_positive_rows": 8,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "HGST HUS726040ALE610",
+     "validation_rows": 2,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "HGST HUS728T8TALE6L4",
+     "validation_rows": 6,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "ST10000NM001G",
+     "validation_rows": 1,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "ST10000NM0086",
+     "validation_rows": 207,
+     "validation_positive_rows": 45,
+     "threshold": 0.6847884076643617,
+     "own_threshold": true
+    },
+    {
+     "model": "ST12000NM0007",
+     "validation_rows": 197,
+     "validation_positive_rows": 43,
+     "threshold": 0.910889628066587,
+     "own_threshold": true
+    },
+    {
+     "model": "ST12000NM0008",
+     "validation_rows": 3317,
+     "validation_positive_rows": 260,
+     "threshold": 0.9361918691061597,
+     "own_threshold": true
+    },
+    {
+     "model": "ST12000NM000J",
+     "validation_rows": 104,
+     "validation_positive_rows": 12,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "ST12000NM001G",
+     "validation_rows": 2231,
+     "validation_positive_rows": 123,
+     "threshold": 0.9421374328803535,
+     "own_threshold": true
+    },
+    {
+     "model": "ST12000NM0117",
+     "validation_rows": 7,
+     "validation_positive_rows": 4,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "ST14000NM000J",
+     "validation_rows": 34,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "ST14000NM0018",
+     "validation_rows": 8,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "ST14000NM001G",
+     "validation_rows": 1730,
+     "validation_positive_rows": 136,
+     "threshold": 0.9519717278320041,
+     "own_threshold": true
+    },
+    {
+     "model": "ST14000NM0138",
+     "validation_rows": 276,
+     "validation_positive_rows": 62,
+     "threshold": 0.9756669095780084,
+     "own_threshold": true
+    },
+    {
+     "model": "ST16000NM000J",
+     "validation_rows": 13,
+     "validation_positive_rows": 1,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "ST16000NM001G",
+     "validation_rows": 5497,
+     "validation_positive_rows": 94,
+     "threshold": 0.989719079187599,
+     "own_threshold": true
+    },
+    {
+     "model": "ST16000NM002J",
+     "validation_rows": 76,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "ST16000NM005G",
+     "validation_rows": 6,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "ST18000NM000J",
+     "validation_rows": 8,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "ST4000DM000",
+     "validation_rows": 1,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "ST8000DM002",
+     "validation_rows": 1531,
+     "validation_positive_rows": 84,
+     "threshold": 0.864747546379275,
+     "own_threshold": true
+    },
+    {
+     "model": "ST8000DM005",
+     "validation_rows": 4,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "ST8000NM000A",
+     "validation_rows": 47,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "ST8000NM0055",
+     "validation_rows": 2428,
+     "validation_positive_rows": 175,
+     "threshold": 0.8664443414720232,
+     "own_threshold": true
+    },
+    {
+     "model": "TOSHIBA HDWF180",
+     "validation_rows": 13,
+     "validation_positive_rows": 5,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "TOSHIBA MG07ACA14TA",
+     "validation_rows": 6342,
+     "validation_positive_rows": 287,
+     "threshold": 0.7997497024388648,
+     "own_threshold": true
+    },
+    {
+     "model": "TOSHIBA MG07ACA14TEY",
+     "validation_rows": 125,
+     "validation_positive_rows": 5,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "TOSHIBA MG08ACA16TA",
+     "validation_rows": 6734,
+     "validation_positive_rows": 259,
+     "threshold": 0.8740722496393252,
+     "own_threshold": true
+    },
+    {
+     "model": "TOSHIBA MG08ACA16TE",
+     "validation_rows": 922,
+     "validation_positive_rows": 35,
+     "threshold": 0.8393129044333053,
+     "own_threshold": true
+    },
+    {
+     "model": "TOSHIBA MG08ACA16TEY",
+     "validation_rows": 823,
+     "validation_positive_rows": 66,
+     "threshold": 0.7360125282782929,
+     "own_threshold": true
+    },
+    {
+     "model": "TOSHIBA MG09ACA16TE",
+     "validation_rows": 1,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "TOSHIBA MG10ACA20TE",
+     "validation_rows": 768,
+     "validation_positive_rows": 22,
+     "threshold": 0.9059755742407215,
+     "own_threshold": true
+    },
+    {
+     "model": "WDC WUH721414ALE6L4",
+     "validation_rows": 1395,
+     "validation_positive_rows": 60,
+     "threshold": 0.8166423434195491,
+     "own_threshold": true
+    },
+    {
+     "model": "WDC WUH721816ALE6L0",
+     "validation_rows": 515,
+     "validation_positive_rows": 14,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    },
+    {
+     "model": "WDC WUH721816ALE6L4",
+     "validation_rows": 4224,
+     "validation_positive_rows": 54,
+     "threshold": 0.5141538953562474,
+     "own_threshold": true
+    },
+    {
+     "model": "WDC WUH722222ALE6L4",
+     "validation_rows": 3671,
+     "validation_positive_rows": 143,
+     "threshold": 0.5273823187034921,
+     "own_threshold": true
+    },
+    {
+     "model": "WUH721816ALE6L4",
+     "validation_rows": 11,
+     "validation_positive_rows": 0,
+     "threshold": 0.92160790009481,
+     "own_threshold": false
+    }
+   ]
+  },
+  "hgb_model": {
+   "fleet_threshold": 0.9165741251155072,
+   "models_with_own_threshold": 19,
+   "models_in_validation": 44,
+   "per_model": [
+    {
+     "model": "HGST HMS5C4040ALE640",
+     "validation_rows": 44,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "HGST HMS5C4040BLE640",
+     "validation_rows": 770,
+     "validation_positive_rows": 2,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "HGST HUH721010ALE600",
+     "validation_rows": 4,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "HGST HUH721212ALE600",
+     "validation_rows": 385,
+     "validation_positive_rows": 11,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "HGST HUH721212ALE604",
+     "validation_rows": 2424,
+     "validation_positive_rows": 251,
+     "threshold": 0.835714034773994,
+     "own_threshold": true
+    },
+    {
+     "model": "HGST HUH721212ALN604",
+     "validation_rows": 1977,
+     "validation_positive_rows": 399,
+     "threshold": 0.7947003434909558,
+     "own_threshold": true
+    },
+    {
+     "model": "HGST HUH728080ALE600",
+     "validation_rows": 199,
+     "validation_positive_rows": 18,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "HGST HUH728080ALE604",
+     "validation_rows": 28,
+     "validation_positive_rows": 8,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "HGST HUS726040ALE610",
+     "validation_rows": 2,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "HGST HUS728T8TALE6L4",
+     "validation_rows": 6,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "ST10000NM001G",
+     "validation_rows": 1,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "ST10000NM0086",
+     "validation_rows": 207,
+     "validation_positive_rows": 45,
+     "threshold": 0.8474894685462175,
+     "own_threshold": true
+    },
+    {
+     "model": "ST12000NM0007",
+     "validation_rows": 197,
+     "validation_positive_rows": 43,
+     "threshold": 0.9331192725046246,
+     "own_threshold": true
+    },
+    {
+     "model": "ST12000NM0008",
+     "validation_rows": 3317,
+     "validation_positive_rows": 260,
+     "threshold": 0.9560711141005079,
+     "own_threshold": true
+    },
+    {
+     "model": "ST12000NM000J",
+     "validation_rows": 104,
+     "validation_positive_rows": 12,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "ST12000NM001G",
+     "validation_rows": 2231,
+     "validation_positive_rows": 123,
+     "threshold": 0.917709287322316,
+     "own_threshold": true
+    },
+    {
+     "model": "ST12000NM0117",
+     "validation_rows": 7,
+     "validation_positive_rows": 4,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "ST14000NM000J",
+     "validation_rows": 34,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "ST14000NM0018",
+     "validation_rows": 8,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "ST14000NM001G",
+     "validation_rows": 1730,
+     "validation_positive_rows": 136,
+     "threshold": 0.9302319853224145,
+     "own_threshold": true
+    },
+    {
+     "model": "ST14000NM0138",
+     "validation_rows": 276,
+     "validation_positive_rows": 62,
+     "threshold": 0.9871648397186222,
+     "own_threshold": true
+    },
+    {
+     "model": "ST16000NM000J",
+     "validation_rows": 13,
+     "validation_positive_rows": 1,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "ST16000NM001G",
+     "validation_rows": 5497,
+     "validation_positive_rows": 94,
+     "threshold": 0.8585814748213867,
+     "own_threshold": true
+    },
+    {
+     "model": "ST16000NM002J",
+     "validation_rows": 76,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "ST16000NM005G",
+     "validation_rows": 6,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "ST18000NM000J",
+     "validation_rows": 8,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "ST4000DM000",
+     "validation_rows": 1,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "ST8000DM002",
+     "validation_rows": 1531,
+     "validation_positive_rows": 84,
+     "threshold": 0.9799287099792016,
+     "own_threshold": true
+    },
+    {
+     "model": "ST8000DM005",
+     "validation_rows": 4,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "ST8000NM000A",
+     "validation_rows": 47,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "ST8000NM0055",
+     "validation_rows": 2428,
+     "validation_positive_rows": 175,
+     "threshold": 0.9148158741316659,
+     "own_threshold": true
+    },
+    {
+     "model": "TOSHIBA HDWF180",
+     "validation_rows": 13,
+     "validation_positive_rows": 5,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "TOSHIBA MG07ACA14TA",
+     "validation_rows": 6342,
+     "validation_positive_rows": 287,
+     "threshold": 0.8106090013395427,
+     "own_threshold": true
+    },
+    {
+     "model": "TOSHIBA MG07ACA14TEY",
+     "validation_rows": 125,
+     "validation_positive_rows": 5,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "TOSHIBA MG08ACA16TA",
+     "validation_rows": 6734,
+     "validation_positive_rows": 259,
+     "threshold": 0.835931521685549,
+     "own_threshold": true
+    },
+    {
+     "model": "TOSHIBA MG08ACA16TE",
+     "validation_rows": 922,
+     "validation_positive_rows": 35,
+     "threshold": 0.6642343832314075,
+     "own_threshold": true
+    },
+    {
+     "model": "TOSHIBA MG08ACA16TEY",
+     "validation_rows": 823,
+     "validation_positive_rows": 66,
+     "threshold": 0.6367078880272781,
+     "own_threshold": true
+    },
+    {
+     "model": "TOSHIBA MG09ACA16TE",
+     "validation_rows": 1,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "TOSHIBA MG10ACA20TE",
+     "validation_rows": 768,
+     "validation_positive_rows": 22,
+     "threshold": 0.1674315583794676,
+     "own_threshold": true
+    },
+    {
+     "model": "WDC WUH721414ALE6L4",
+     "validation_rows": 1395,
+     "validation_positive_rows": 60,
+     "threshold": 0.8301488656712505,
+     "own_threshold": true
+    },
+    {
+     "model": "WDC WUH721816ALE6L0",
+     "validation_rows": 515,
+     "validation_positive_rows": 14,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    },
+    {
+     "model": "WDC WUH721816ALE6L4",
+     "validation_rows": 4224,
+     "validation_positive_rows": 54,
+     "threshold": 0.49760726982977843,
+     "own_threshold": true
+    },
+    {
+     "model": "WDC WUH722222ALE6L4",
+     "validation_rows": 3671,
+     "validation_positive_rows": 143,
+     "threshold": 0.4844998096021574,
+     "own_threshold": true
+    },
+    {
+     "model": "WUH721816ALE6L4",
+     "validation_rows": 11,
+     "validation_positive_rows": 0,
+     "threshold": 0.9165741251155072,
+     "own_threshold": false
+    }
+   ]
+  }
+ },
+ "rows_loaded_with_a_score_of_at_least": 0.05,
+ "submitted_figures_reproduced": {
+  "alerts": {
+   "submitted": 8607,
+   "now": 8607
+  },
+  "true_alerts": {
+   "submitted": 1552,
+   "now": 1552
+  },
+  "failures": {
+   "submitted": 3924,
+   "now": 3924
+  },
+  "caught": {
+   "submitted": 1369,
+   "now": 1369
+  },
+  "precision": {
+   "submitted": 0.18031834553270593,
+   "now": 0.18031834553270593
+  },
+  "recall": {
+   "submitted": 0.3488786952089704,
+   "now": 0.3488786952089704
+  }
+ }
+}

@@ -39,8 +39,19 @@ def signed_log1p(x):
     return np.sign(x) * np.log1p(np.abs(x))
 
 
+def to_float64(x):
+    return np.asarray(x, dtype=np.float64)
+
+
 def make_model(name, seed):
-    """The three learned predictors. Settings are fixed here and were not tuned on test data."""
+    """The learned predictors. Settings are fixed here and were not tuned on test data.
+
+    'lr' is the logistic regression of the submitted manuscript. Its input is single precision, so
+    scikit-learn fits it in single precision, and L-BFGS then stops at a point that differs between
+    machines in the late digits; the F1-maximising threshold magnifies that into a visible change of
+    precision in single runs. 'lr64' is the same model (same features, same transforms, same C) fitted in
+    double precision with a Newton solver to a tolerance of 1e-12. It was added after the first review;
+    its coefficients agree to 12 digits between two machines."""
     if name == "hgb":
         return HistGradientBoostingClassifier(max_iter=300, learning_rate=0.1, max_leaf_nodes=31,
                                               l2_regularization=1.0, early_stopping=False,
@@ -52,6 +63,11 @@ def make_model(name, seed):
         return make_pipeline(SimpleImputer(strategy="median", add_indicator=True),
                              FunctionTransformer(signed_log1p), StandardScaler(),
                              LogisticRegression(C=1.0, max_iter=2000))
+    if name == "lr64":
+        return make_pipeline(FunctionTransformer(to_float64),
+                             SimpleImputer(strategy="median", add_indicator=True),
+                             FunctionTransformer(signed_log1p), StandardScaler(),
+                             LogisticRegression(C=1.0, solver="newton-cholesky", max_iter=1000, tol=1e-12))
     raise ValueError(name)
 
 
@@ -93,6 +109,31 @@ def best_f1_threshold(y, score, w_neg):
 
 
 def average_precision_weighted(y, score, w_neg):
+    """Average precision with sampled negatives weighted back to full size.
+
+    Rows with the same score are one operating point: precision and recall are read after the whole
+    group of tied rows, never part-way through it, so the value does not depend on the order in which
+    tied rows happen to be stored. This is the definition scikit-learn's average_precision_score uses
+    (sum over distinct thresholds of the recall gained times the precision there), with a weight of 1
+    for a positive row and w_neg for a negative row; test_metrics.py checks the two against each other.
+    """
+    order = np.argsort(-score, kind="mergesort")
+    ys, s = y[order], score[order]
+    tp = np.cumsum(ys == 1).astype(float)
+    fp = np.cumsum(ys == 0).astype(float) * w_neg
+    if len(tp) == 0 or tp[-1] == 0:
+        return 0.0
+    last = np.r_[s[1:] != s[:-1], True]            # the last row of each group of tied scores
+    tp, fp = tp[last], fp[last]
+    recall_gain = np.diff(np.r_[0.0, tp]) / tp[-1]
+    return float(np.sum(recall_gain * tp / (tp + fp)))
+
+
+def average_precision_row_order(y, score, w_neg):
+    """The version used for the submitted manuscript, kept only so the difference can be reported.
+
+    It reads precision at every positive row, including part-way through a group of tied scores, so its
+    value depends on the stored order of tied rows. Do not use it for a reported number."""
     order = np.argsort(-score, kind="mergesort")
     ys = y[order]
     tp = np.cumsum(ys == 1).astype(float)

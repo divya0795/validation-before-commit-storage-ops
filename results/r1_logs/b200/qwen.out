@@ -1,0 +1,11 @@
+2026-12-31 08:49:45 qwen2.5-32b: checks passed (Python 3.12.3, vllm 0.36.0, 1 GPUs with 183 GB, driver 580.196.07)
+2026-12-31 08:49:45 qwen2.5-32b: serving Qwen/Qwen2.5-32B-Instruct at 5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd on 1 GPUs, parser hermes 
+2026-12-31 08:51:15 qwen2.5-32b: server ready
+2026-12-31 08:51:29 qwen2.5-32b: smoke test of qwen2.5-32b: 35 conversations, 92 native tool calls, passed
+   1050 ../results/exp2_r1_run1_qwen2.5-32b.jsonl
+   1000 ../results/exp2_r1_run2_qwen2.5-32b.jsonl
+    400 ../results/exp2_r1_run3_qwen2.5-32b.jsonl
+    400 ../results/exp2_r1_run4_qwen2.5-32b.jsonl
+    500 ../results/exp2_r1_run5_qwen2.5-32b.jsonl
+   3350 total
+2026-12-31 09:06:32 qwen2.5-32b: end (status 0)
