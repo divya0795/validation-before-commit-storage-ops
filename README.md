@@ -7,7 +7,7 @@ Public repository: https://github.com/divya0795/validation-before-commit-storage
 
 Archived at Zenodo: https://doi.org/10.5281/zenodo.25095163 (concept DOI, latest version).
 Release `v1.0.0`, the version the article was first reviewed against, is
-https://doi.org/10.5281/zenodo.25095164. Release `v1.1.3` is the version used in the revised article. It differs from release `v1.1.2`
+https://doi.org/10.5281/zenodo.25095164. Release `v1.1.3`, the version used in the revised article, is https://doi.org/10.5281/zenodo.25848686. It differs from release `v1.1.2`
 (https://doi.org/10.5281/zenodo.25844479) in documentation only: one command of `PROTOCOL.md` corrected, the note on `body.tex` below, `anthropic` added to
 `requirements.txt`, and three passages of this file (the file list, the time of a rerun, Provenance). No code and no result file changed.
 Release `v1.1.2` differs from release `v1.1.1`
