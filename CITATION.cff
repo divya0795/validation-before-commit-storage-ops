@@ -6,7 +6,7 @@ license: MIT
 repository-code: "https://github.com/divya0795/validation-before-commit-storage-ops"
 version: "1.1.1"
 date-released: "2026-12-31"
-doi: "10.5281/zenodo.25095163"
+doi: "10.5281/zenodo.25842123"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25095163"
@@ -17,6 +17,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25839058"
     description: "Version v1.1.0"
+  - type: doi
+    value: "10.5281/zenodo.25842123"
+    description: "Version v1.1.1, the version used in the revised article"
 authors:
   - family-names: Chukkapalli
     given-names: Divya
